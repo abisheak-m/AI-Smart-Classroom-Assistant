@@ -1,5 +1,10 @@
 Flask
-google-generativeai
 python-dotenv
+google-genai
 opencv-python
 numpy
+face-recognition
+mediapipe
+openpyxl
+pypdf
+scikit-learn
