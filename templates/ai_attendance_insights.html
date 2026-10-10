@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>AI Attendance Insights</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(59,130,246,.10),
+        transparent 25%
+    ),
+
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.10),
+        transparent 25%
+    ),
+
+    #f5f7fb;
+
+    color:#172033;
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+    padding:20px 6%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.header h2{
+
+    font-size:20px;
+
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container{
+
+    width:90%;
+
+    max-width:1050px;
+
+    margin:35px auto 50px;
+
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+
+    background:
+    linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    padding:32px;
+
+    border-radius:20px;
+
+    margin-bottom:22px;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.20);
+
+}
+
+.hero h1{
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+}
+
+.hero p{
+
+    color:#dbeafe;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+
+/* ================= AI BUTTON ================= */
+
+.generate{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:24px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+    text-align:center;
+
+}
+
+.generate h3{
+
+    color:#172554;
+
+    font-size:18px;
+
+    margin-bottom:8px;
+
+}
+
+.generate p{
+
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-bottom:18px;
+
+}
+
+.generate button{
+
+    border:none;
+
+    padding:14px 24px;
+
+    border-radius:11px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    color:white;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,.20);
+
+    transition:.25s;
+
+}
+
+.generate button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 15px 30px rgba(124,58,237,.30);
+
+}
+
+
+/* ================= INSIGHTS ================= */
+
+.insights{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:28px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.insights h2{
+
+    color:#172554;
+
+    font-size:20px;
+
+    margin-bottom:18px;
+
+}
+
+.ai-result{
+
+    background:#f8fafc;
+
+    border-left:5px solid #7c3aed;
+
+    border-radius:10px;
+
+    padding:22px;
+
+    color:#334155;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    white-space:pre-wrap;
+
+    overflow-x:auto;
+
+}
+
+
+/* ================= BACK ================= */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#0f172a;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .hero{
+
+        padding:23px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .generate,
+    .insights{
+
+        padding:20px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h2>
+        🤖 AI Smart Classroom
+    </h2>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            🤖 AI Attendance Insights
+        </h1>
+
+        <p>
+            Analyze classroom attendance using AI
+            and get useful insights for teachers.
+        </p>
+
+    </div>
+
+
+    <!-- GENERATE -->
+
+    <div class="generate">
+
+        <h3>
+            🧠 Generate Attendance Analysis
+        </h3>
+
+        <p>
+            Gemini AI will analyze the attendance
+            records stored in your classroom database.
+        </p>
+
+        <form method="POST">
+
+            <button type="submit">
+
+                ✨ Generate AI Attendance Insights
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- AI RESULT -->
+
+    {% if insights %}
+
+    <div class="insights">
+
+        <h2>
+            📊 AI Attendance Report
+        </h2>
+
+        <div class="ai-result">
+
+            {{ insights }}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- BACK -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

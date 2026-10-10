@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registered Students</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            text-align:center;
+        }
+
+        table{
+            border-collapse:collapse;
+            width:90%;
+            margin:auto;
+            background:white;
+        }
+
+        th{
+            background:#1565C0;
+            color:white;
+        }
+
+        th,td{
+            padding:12px;
+            border:1px solid #ddd;
+        }
+
+        img{
+            border-radius:8px;
+        }
+
+        .delete{
+            background:red;
+            color:white;
+            border:none;
+            padding:8px 14px;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+        .back{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#1565C0;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>📋 Registered Students</h1>
+<form method="GET" action="/students" style="margin-bottom:20px;">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Name or USN"
+        value="{{ search }}"
+        style="padding:10px; width:250px;">
+
+    <button
+        type="submit"
+        style="padding:10px 20px;">
+        🔍 Search
+    </button>
+</form>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>USN</th>
+<th>Department</th>
+<th>Email</th>
+<th>Photo</th>
+<th>Action</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student[0] }}</td>
+<td>{{ student[1] }}</td>
+<td>{{ student[2] }}</td>
+<td>{{ student[3] }}</td>
+
+<td>
+<img src="{{ url_for('static', filename='uploads/' + student[4]) }}" width="80">
+</td>
+
+<td>
+
+<a href="/delete_student/{{ student[1] }}">
+<button class="delete">Delete</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a class="back" href="/dashboard">⬅ Back to Dashboard</a>
+
+</body>
+</html>

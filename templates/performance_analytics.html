@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Student Performance Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(37,99,235,.10),
+        transparent 25%
+    ),
+
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.10),
+        transparent 25%
+    ),
+
+    #f5f7fb;
+
+    color:#172033;
+}
+
+
+/* HEADER */
+
+.header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+    padding:20px 6%;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.header h2{
+
+    font-size:20px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    width:90%;
+
+    max-width:1100px;
+
+    margin:35px auto 50px;
+
+}
+
+
+/* HERO */
+
+.hero{
+
+    background:
+    linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    margin-bottom:22px;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.18);
+
+}
+
+.hero h1{
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+}
+
+.hero p{
+
+    color:#dbeafe;
+
+    font-size:13px;
+
+}
+
+
+/* STAT CARDS */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:18px;
+
+    margin-bottom:22px;
+
+}
+
+.stat{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:22px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.stat-icon{
+
+    font-size:24px;
+
+    margin-bottom:10px;
+
+}
+
+.stat h4{
+
+    color:#64748b;
+
+    font-size:11px;
+
+    margin-bottom:7px;
+
+}
+
+.stat h2{
+
+    color:#172554;
+
+    font-size:25px;
+
+}
+
+
+/* TABLE */
+
+.card{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+    overflow-x:auto;
+
+}
+
+.card h3{
+
+    color:#172554;
+
+    font-size:18px;
+
+    margin-bottom:18px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#f8fafc;
+
+    color:#475569;
+
+    font-size:12px;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:15px 14px;
+
+    border-top:1px solid #edf1f6;
+
+    font-size:13px;
+
+    color:#334155;
+
+}
+
+.name{
+
+    font-weight:700;
+
+    color:#172554;
+
+}
+
+.average{
+
+    font-weight:800;
+
+    color:#2563eb;
+
+}
+
+
+/* STATUS */
+
+.status{
+
+    display:inline-block;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+.excellent{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.good{
+
+    background:#dbeafe;
+
+    color:#1d4ed8;
+
+}
+
+.average-status{
+
+    background:#fef3c7;
+
+    color:#b45309;
+
+}
+
+.attention{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+
+/* SUBJECT DETAILS */
+
+.subject-list{
+
+    margin-top:8px;
+
+}
+
+.subject-item{
+
+    display:inline-block;
+
+    padding:5px 8px;
+
+    margin:2px;
+
+    background:#f1f5f9;
+
+    border-radius:6px;
+
+    font-size:10px;
+
+    color:#475569;
+
+}
+
+
+/* EMPTY */
+
+.empty{
+
+    text-align:center;
+
+    padding:45px 20px;
+
+}
+
+.empty-icon{
+
+    font-size:45px;
+
+    margin-bottom:10px;
+
+}
+
+.empty h3{
+
+    color:#172554;
+
+    margin-bottom:7px;
+
+}
+
+.empty p{
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#0f172a;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:750px){
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .hero{
+
+        padding:23px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .card{
+
+        padding:12px;
+
+    }
+
+    th,
+    td{
+
+        padding:10px 8px;
+
+        font-size:11px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h2>
+        🤖 AI Smart Classroom
+    </h2>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            📊 Student Performance Analytics
+        </h1>
+
+        <p>
+            Analyze student marks and identify
+            academic performance patterns.
+        </p>
+
+    </div>
+
+
+    {% if performance %}
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <h4>
+                STUDENTS WITH MARKS
+            </h4>
+
+            <h2>
+                {{ total_students }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📈
+            </div>
+
+            <h4>
+                OVERALL AVERAGE
+            </h4>
+
+            <h2>
+                {{ overall_average }}%
+            </h2>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                🏆
+            </div>
+
+            <h4>
+                TOP PERFORMER
+            </h4>
+
+            <h2 style="font-size:18px;">
+
+                {{ highest_student.name }}
+
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- PERFORMANCE TABLE -->
+
+    <div class="card">
+
+        <h3>
+            📋 Student Performance
+        </h3>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Roll No
+                    </th>
+
+                    <th>
+                        Average
+                    </th>
+
+                    <th>
+                        Highest
+                    </th>
+
+                    <th>
+                        Lowest
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Subjects
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for student in performance %}
+
+                <tr>
+
+                    <td class="name">
+                        {{ student.name }}
+                    </td>
+
+                    <td>
+                        {{ student.roll }}
+                    </td>
+
+                    <td class="average">
+                        {{ student.average }}%
+                    </td>
+
+                    <td>
+                        {{ student.highest }}
+                    </td>
+
+                    <td>
+                        {{ student.lowest }}
+                    </td>
+
+                    <td>
+
+                        {% if student.status == "Excellent" %}
+
+                            <span class="status excellent">
+                                🏆 Excellent
+                            </span>
+
+                        {% elif student.status == "Good" %}
+
+                            <span class="status good">
+                                👍 Good
+                            </span>
+
+                        {% elif student.status == "Average" %}
+
+                            <span class="status average-status">
+                                📊 Average
+                            </span>
+
+                        {% else %}
+
+                            <span class="status attention">
+                                ⚠️ Needs Attention
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div class="subject-list">
+
+                        {% for subject in student.subjects %}
+
+                            <span class="subject-item">
+
+                                {{ subject.subject }}:
+                                {{ subject.marks }}
+
+                            </span>
+
+                        {% endfor %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- NO DATA -->
+
+    <div class="card">
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                📝
+            </div>
+
+            <h3>
+                No Marks Available
+            </h3>
+
+            <p>
+                Add student marks from the Marks Management
+                page to view performance analytics.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% endif %}
+
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

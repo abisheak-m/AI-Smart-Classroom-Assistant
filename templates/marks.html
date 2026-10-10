@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Marks Management | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at 10% 10%,rgba(37,99,235,.08),transparent 25%),
+    radial-gradient(circle at 90% 90%,rgba(124,58,237,.08),transparent 25%),
+    #f5f7fb;
+
+    color:#172033;
+
+}
+
+
+/* HEADER */
+
+.header{
+
+    min-height:75px;
+
+    padding:0 5%;
+
+    display:flex;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#07111f,#172554);
+
+    color:white;
+
+    box-shadow:0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.brand-icon{
+
+    width:43px;
+
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    font-size:21px;
+
+}
+
+.brand h2{
+
+    font-size:18px;
+
+}
+
+.brand small{
+
+    display:block;
+
+    color:#a5b4fc;
+
+    font-size:10px;
+
+    margin-top:2px;
+
+    letter-spacing:.5px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    width:92%;
+
+    max-width:1250px;
+
+    margin:30px auto 45px;
+
+}
+
+
+/* INTRO */
+
+.intro{
+
+    padding:25px 28px;
+
+    border-radius:19px;
+
+    background:linear-gradient(135deg,#1e3a8a,#2563eb,#4f46e5);
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.18);
+
+}
+
+.intro::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    right:-70px;
+
+    top:-90px;
+
+}
+
+.intro h1{
+
+    font-size:25px;
+
+    margin-bottom:7px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+.intro p{
+
+    color:#dbeafe;
+
+    font-size:12px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/* FORM CARD */
+
+.form-card{
+
+    margin-top:20px;
+
+    background:white;
+
+    padding:24px;
+
+    border-radius:17px;
+
+    border:1px solid #e5eaf2;
+
+    box-shadow:0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.form-title{
+
+    color:#172554;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    margin-bottom:17px;
+
+}
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:14px;
+
+}
+
+.field label{
+
+    display:block;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    color:#475569;
+
+    margin-bottom:6px;
+
+}
+
+.field input{
+
+    width:100%;
+
+    padding:12px 13px;
+
+    border:1px solid #dbe2ea;
+
+    border-radius:9px;
+
+    background:#f8fafc;
+
+    font-size:12px;
+
+    outline:none;
+
+    color:#334155;
+
+    transition:.25s;
+
+}
+
+.field input:focus{
+
+    background:white;
+
+    border-color:#3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59,130,246,.10);
+
+}
+
+.save-btn{
+
+    margin-top:17px;
+
+    padding:13px 22px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.save-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 9px 20px rgba(37,99,235,.20);
+
+}
+
+
+/* TABLE TITLE */
+
+.table-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin:28px 0 14px;
+
+}
+
+.table-heading h3{
+
+    color:#172554;
+
+    font-size:18px;
+
+}
+
+.table-heading span{
+
+    color:#64748b;
+
+    font-size:11px;
+
+}
+
+
+/* TABLE */
+
+.table-wrapper{
+
+    overflow-x:auto;
+
+    background:white;
+
+    border-radius:17px;
+
+    border:1px solid #e5eaf2;
+
+    box-shadow:0 8px 25px rgba(15,23,42,.05);
+
+}
+
+table{
+
+    width:100%;
+
+    min-width:650px;
+
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#172554;
+
+}
+
+th{
+
+    padding:14px;
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    text-align:center;
+
+}
+
+td{
+
+    padding:13px;
+
+    text-align:center;
+
+    color:#475569;
+
+    font-size:11px;
+
+    border-bottom:1px solid #eef2f7;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* MARKS */
+
+.mark{
+
+    display:inline-block;
+
+    min-width:42px;
+
+    padding:6px 9px;
+
+    border-radius:8px;
+
+    background:#eff6ff;
+
+    color:#1d4ed8;
+
+    font-weight:700;
+
+}
+
+
+/* GRADES */
+
+.grade{
+
+    display:inline-block;
+
+    min-width:40px;
+
+    padding:6px 9px;
+
+    border-radius:20px;
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+    font-weight:700;
+
+}
+
+.fail{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-flex;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#2563eb;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:11px;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    .form-grid{
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .header{
+
+        padding:0 18px;
+
+    }
+
+    .brand h2{
+
+        font-size:15px;
+
+    }
+
+    .brand small{
+
+        display:none;
+
+    }
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .intro{
+
+        padding:22px;
+
+    }
+
+    .intro h1{
+
+        font-size:21px;
+
+    }
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .save-btn{
+
+        width:100%;
+
+    }
+
+    .table-heading{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:6px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            📊
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <small>
+                ACADEMIC PERFORMANCE MANAGEMENT
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <h1>
+            📊 Student Marks Management
+        </h1>
+
+        <p>
+            Add, manage and monitor student academic performance.
+        </p>
+
+    </div>
+
+
+    <!-- ADD MARKS -->
+
+    <div class="form-card">
+
+        <div class="form-title">
+
+            ➕ Add Student Marks
+
+        </div>
+
+
+        <form method="POST">
+
+
+            <div class="form-grid">
+
+
+                <div class="field">
+
+                    <label>
+                        STUDENT NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        USN / ROLL NUMBER
+                    </label>
+
+                    <input
+                        type="text"
+                        name="roll"
+                        placeholder="Enter USN"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        SUBJECT
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject"
+                        placeholder="Enter subject"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        MARKS
+                    </label>
+
+                    <input
+                        type="number"
+                        name="marks"
+                        placeholder="0 - 100"
+                        min="0"
+                        max="100"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="save-btn"
+            >
+
+                ✓ Save Marks
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="table-heading">
+
+        <h3>
+            📚 Academic Records
+        </h3>
+
+        <span>
+            Latest records first
+        </span>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>USN</th>
+
+                    <th>Subject</th>
+
+                    <th>Marks</th>
+
+                    <th>Grade</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for row in data %}
+
+                <tr>
+
+                    <td>
+                        {{ row[0] }}
+                    </td>
+
+                    <td>
+                        {{ row[1] }}
+                    </td>
+
+                    <td>
+                        {{ row[2] }}
+                    </td>
+
+                    <td>
+
+                        <span class="mark">
+                            {{ row[3] }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        {% if row[3]|int >= 90 %}
+
+                            <span class="grade">
+                                A+
+                            </span>
+
+                        {% elif row[3]|int >= 75 %}
+
+                            <span class="grade">
+                                A
+                            </span>
+
+                        {% elif row[3]|int >= 60 %}
+
+                            <span class="grade">
+                                B
+                            </span>
+
+                        {% elif row[3]|int >= 50 %}
+
+                            <span class="grade">
+                                C
+                            </span>
+
+                        {% else %}
+
+                            <span class="grade fail">
+                                F
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+
+            {% if not data %}
+
+                <tr>
+
+                    <td colspan="5">
+
+                        <div style="
+                            padding:35px;
+                            color:#94a3b8;
+                        ">
+
+                            📭 No marks records available yet.
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 AI Smart Classroom
+        • Intelligent • Secure • Connected
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

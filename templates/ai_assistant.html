@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>AI Notes Study Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(37,99,235,.10),
+        transparent 25%
+    ),
+
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.10),
+        transparent 25%
+    ),
+
+    #f5f7fb;
+
+    color:#172033;
+
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+    padding:20px 6%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.header h2{
+
+    font-size:20px;
+
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container{
+
+    width:90%;
+
+    max-width:1000px;
+
+    margin:35px auto;
+
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+
+    background:
+    linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.20);
+
+    margin-bottom:22px;
+
+}
+
+.hero h1{
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+}
+
+.hero p{
+
+    color:#dbeafe;
+
+    font-size:13px;
+
+}
+
+
+/* ================= MESSAGE ================= */
+
+.message{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+    padding:12px 15px;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+
+/* ================= CARD ================= */
+
+.card{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:25px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.card h3{
+
+    color:#172554;
+
+    margin-bottom:7px;
+
+    font-size:18px;
+
+}
+
+.card p{
+
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-bottom:18px;
+
+}
+
+
+/* ================= FILE UPLOAD ================= */
+
+.file-box{
+
+    border:2px dashed #bfdbfe;
+
+    background:#f8fbff;
+
+    padding:25px;
+
+    border-radius:13px;
+
+    text-align:center;
+
+}
+
+.file-box input{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #dbe2ea;
+
+    border-radius:9px;
+
+    background:white;
+
+    margin-bottom:15px;
+
+}
+
+
+/* ================= BUTTON ================= */
+
+button{
+
+    border:none;
+
+    padding:13px 20px;
+
+    border-radius:10px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+    );
+
+    color:white;
+
+    font-weight:600;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 18px rgba(37,99,235,.20);
+
+}
+
+
+/* ================= NOTES STATUS ================= */
+
+.notes-status{
+
+    background:#eff6ff;
+
+    border:1px solid #bfdbfe;
+
+    color:#1d4ed8;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    margin-bottom:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+
+/* ================= AI TOOLS ================= */
+
+.quick-actions{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+
+    gap:12px;
+
+    margin-top:18px;
+
+}
+
+.quick-actions form{
+
+    margin:0;
+
+}
+
+.quick-actions button{
+
+    width:100%;
+
+    min-height:58px;
+
+    font-size:12px;
+
+    background:white;
+
+    color:#1d4ed8;
+
+    border:1px solid #bfdbfe;
+
+    box-shadow:none;
+
+}
+
+.quick-actions button:hover{
+
+    background:#eff6ff;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ================= GENERATE SUMMARY SPECIAL ================= */
+
+.summary-button{
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    ) !important;
+
+    color:white !important;
+
+    border:none !important;
+
+    box-shadow:
+    0 8px 20px rgba(124,58,237,.20) !important;
+
+}
+
+.summary-button:hover{
+
+    background:
+    linear-gradient(
+        135deg,
+        #6d28d9,
+        #7e22ce
+    ) !important;
+
+}
+
+
+/* ================= QUESTION ================= */
+
+textarea{
+
+    width:100%;
+
+    min-height:150px;
+
+    padding:15px;
+
+    border:1px solid #dbe2ea;
+
+    border-radius:11px;
+
+    background:#f8fafc;
+
+    resize:vertical;
+
+    outline:none;
+
+    font-size:14px;
+
+}
+
+textarea:focus{
+
+    background:white;
+
+    border-color:#3b82f6;
+
+    box-shadow:
+    0 0 0 3px rgba(59,130,246,.10);
+
+}
+
+
+/* ================= ANSWER ================= */
+
+.answer{
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:14px;
+
+    background:#f0fdf4;
+
+    border-left:5px solid #16a34a;
+
+}
+
+.answer h3{
+
+    color:#166534;
+
+    margin-bottom:15px;
+
+    font-size:19px;
+
+}
+
+.answer-content{
+
+    color:#334155;
+
+    line-height:1.8;
+
+    white-space:pre-wrap;
+
+    font-size:14px;
+
+}
+
+
+/* ================= SUMMARY TITLE ================= */
+
+.summary-title{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+
+/* ================= BACK ================= */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:5px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+.back:hover{
+
+    background:#0f172a;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .hero{
+
+        padding:23px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .card{
+
+        padding:20px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <h2>
+        🤖 AI Smart Classroom
+    </h2>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- ================= HERO ================= -->
+
+    <div class="hero">
+
+        <h1>
+            🧠 AI Notes Study Assistant
+        </h1>
+
+        <p>
+            Upload your study notes and use AI
+            to summarize, revise and understand them.
+        </p>
+
+    </div>
+
+
+    <!-- ================= FLASH MESSAGE ================= -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            <div class="message">
+
+                ⚡ {{ messages[0] }}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- ================= UPLOAD NOTES ================= -->
+
+    <div class="card">
+
+        <h3>
+            📄 Upload Study Notes
+        </h3>
+
+        <p>
+            Upload your PDF or TXT notes.
+            The AI will analyze your study material.
+        </p>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="file-box">
+
+                <input
+                    type="file"
+                    name="notes"
+                    accept=".pdf,.txt"
+                    required
+                >
+
+                <button type="submit">
+
+                    📤 Upload & Analyze Notes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- ================= NOTES STATUS ================= -->
+
+    {% if notes_name %}
+
+    <div class="notes-status">
+
+        📚 Currently analyzing:
+
+        <strong>
+            {{ notes_name }}
+        </strong>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= AI STUDY TOOLS ================= -->
+
+    <div class="card">
+
+        <h3>
+            🧠 AI Study Tools
+        </h3>
+
+        <p>
+            Use AI to understand, revise and prepare
+            from your uploaded notes.
+        </p>
+
+
+        <div class="quick-actions">
+
+    <!-- SUMMARY -->
+    <form method="POST">
+        <input type="hidden" name="action" value="summary">
+
+        <button type="submit">
+            📝 Generate Summary
+        </button>
+    </form>
+
+
+    <!-- IMPORTANT QUESTIONS -->
+    <form method="POST">
+        <input type="hidden" name="action" value="important">
+
+        <button type="submit">
+            ❓ Generate Important Questions
+        </button>
+    </form>
+
+
+    <!-- EXAM QUESTIONS -->
+    <form method="POST">
+        <input type="hidden" name="action" value="exam">
+
+        <button type="submit">
+            📝 Generate Exam Questions
+        </button>
+    </form>
+
+
+    <!-- EXPLAIN SIMPLY -->
+    <form method="POST">
+        <input type="hidden" name="action" value="simple">
+
+        <button type="submit">
+            💡 Explain Simply
+        </button>
+    </form>
+
+</div>
+            
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ASK AI ================= -->
+
+    <div class="card">
+
+        <h3>
+            💬 Ask Your Notes
+        </h3>
+
+        <p>
+            Ask anything about your uploaded study material.
+        </p>
+
+
+        <form method="POST">
+
+            <textarea
+                name="question"
+                placeholder="Example: Explain normalization in DBMS using the uploaded notes..."
+                required
+            ></textarea>
+
+            <br>
+            <br>
+
+            <button type="submit">
+
+                🤖 Ask AI
+
+            </button>
+
+        </form>
+
+
+        <!-- ================= AI ANSWER ================= -->
+
+        {% if answer %}
+
+        <div class="answer">
+
+            <div class="summary-title">
+
+                <h3>
+                    ✨ AI Generated Response
+                </h3>
+
+            </div>
+
+
+            <div class="answer-content">
+
+                {{ answer }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ================= BACK ================= -->
+
+    <a
+        href="/student_dashboard"
+        class="back"
+    >
+
+        ← Back to Student Dashboard
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

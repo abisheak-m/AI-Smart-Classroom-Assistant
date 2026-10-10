@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Smart Classroom Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#00c6ff);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+
+}
+
+@keyframes bg{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+#particles-js{
+
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+
+}
+
+.container{
+
+width:95%;
+margin:auto;
+padding:25px;
+
+}
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+margin-bottom:35px;
+
+}
+
+.logo{
+
+font-size:38px;
+font-weight:bold;
+text-shadow:0 0 20px cyan;
+
+}
+
+.welcome{
+
+font-size:20px;
+margin-top:8px;
+color:#ddd;
+
+}
+
+.clock{
+
+padding:15px 30px;
+border-radius:15px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(20px);
+font-size:18px;
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:30px;
+
+}
+
+.card{
+
+position:relative;
+overflow:hidden;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:25px;
+padding:30px;
+text-align:center;
+transition:transform .15s ease, box-shadow .3s ease;
+transform-style:preserve-3d;
+perspective:1000px;
+box-shadow:
+0 15px 35px rgba(0,0,0,.35),
+0 0 20px rgba(0,255,255,.15);
+
+}
+.card:hover{
+
+box-shadow:
+0 0 35px cyan,
+0 20px 40px rgba(0,0,0,.45);
+
+}
+
+.card i{
+
+font-size:55px;
+margin-bottom:20px;
+color:#00ffff;
+
+}
+
+.card h2{
+
+font-size:22px;
+margin-bottom:12px;
+
+}
+
+.card h1{
+
+font-size:48px;
+font-weight:bold;
+
+}
+
+.online{
+
+color:#00ff99;
+text-shadow:0 0 15px #00ff99;
+
+}
+
+.menu{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+margin-top:45px;
+
+}
+
+.btn{
+
+height:70px;
+border:none;
+border-radius:18px;
+cursor:pointer;
+font-size:18px;
+font-weight:bold;
+color:white;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+transition:.35s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.05);
+box-shadow:0 0 30px cyan;
+
+}
+
+.footer{
+
+margin-top:60px;
+text-align:center;
+color:#ddd;
+
+}
+
+.footer h3{
+
+margin-bottom:10px;
+
+}
+.card::before{
+
+content:"";
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:linear-gradient(
+45deg,
+transparent,
+rgba(0,255,255,.15),
+transparent
+);
+
+transform:rotate(25deg);
+animation:shine 6s linear infinite;
+
+}
+
+@keyframes shine{
+
+0%{
+transform:translateX(-100%) rotate(25deg);
+}
+
+100%{
+transform:translateX(100%) rotate(25deg);
+}
+
+}
+
+.card{
+
+position:relative;
+overflow:hidden;
+
+}
+
+.btn{
+
+position:relative;
+overflow:hidden;
+
+}
+
+.btn::after{
+
+content:"";
+position:absolute;
+top:0;
+left:-120%;
+width:120%;
+height:100%;
+
+background:rgba(255,255,255,.25);
+
+transform:skewX(-25deg);
+
+transition:.7s;
+
+}
+
+.btn:hover::after{
+
+left:130%;
+
+}
+
+.stats{
+
+margin-top:45px;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+}
+
+.stat-box{
+
+background:rgba(255,255,255,.10);
+
+backdrop-filter:blur(18px);
+
+border-radius:20px;
+
+padding:22px;
+
+text-align:center;
+
+transition:.4s;
+
+}
+
+.stat-box:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+.stat-box h3{
+
+font-size:18px;
+
+margin-bottom:12px;
+
+}
+
+.stat-box p{
+
+font-size:30px;
+
+font-weight:bold;
+
+}
+
+.glow{
+
+animation:glow 2s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{
+
+text-shadow:0 0 10px cyan;
+
+}
+
+to{
+
+text-shadow:0 0 30px cyan;
+
+}
+
+}
+.system-status{
+
+margin-top:40px;
+padding:25px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(18px);
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.3);
+
+}
+
+.system-status h2{
+
+margin-bottom:20px;
+text-align:center;
+color:#00ffff;
+
+}
+
+.status-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+
+}
+
+.status-item{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+border-radius:12px;
+background:rgba(255,255,255,.08);
+
+}
+
+.status-online{
+
+color:#00ff99;
+font-weight:bold;
+text-shadow:0 0 10px #00ff99;
+
+}
+.activity-panel{
+
+margin-top:35px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(18px);
+box-shadow:0 15px 35px rgba(0,0,0,.30);
+
+}
+
+.activity-panel h2{
+
+text-align:center;
+margin-bottom:20px;
+color:#00ffff;
+
+}
+
+.activity-list{
+
+display:flex;
+flex-direction:column;
+gap:12px;
+
+}
+
+.activity-item{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+border-radius:12px;
+background:rgba(255,255,255,.08);
+transition:.3s;
+
+}
+
+.activity-item:hover{
+
+transform:translateX(8px);
+box-shadow:0 0 15px cyan;
+
+}
+
+.activity-item small{
+
+color:#ddd;
+
+}
+.analytics{
+
+margin-top:35px;
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.10);
+backdrop-filter:blur(18px);
+box-shadow:0 15px 35px rgba(0,0,0,.30);
+
+}
+
+.analytics h2{
+
+text-align:center;
+margin-bottom:20px;
+color:#00ffff;
+
+}
+
+.analytics-grid{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+
+}
+
+.analytics-card{
+
+padding:20px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+text-align:center;
+transition:.3s;
+
+}
+
+.analytics-card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 20px cyan;
+
+}
+
+.analytics-card h3{
+
+margin-bottom:10px;
+font-size:18px;
+
+}
+
+.analytics-card h1{
+
+font-size:36px;
+color:#00ffff;
+text-shadow:0 0 15px cyan;
+
+}
+
+@media(max-width:768px){
+
+.header{
+
+flex-direction:column;
+
+text-align:center;
+
+gap:20px;
+
+}
+
+.logo{
+
+font-size:28px;
+
+}
+
+.clock{
+
+width:100%;
+
+}
+
+.card h1{
+
+font-size:36px;
+
+}
+
+.btn{
+
+height:60px;
+
+font-size:16px;
+
+}
+
+}
+#loader{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100vh;
+
+background:#081b29;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+
+z-index:9999;
+
+}
+
+.ai-loader{
+
+text-align:center;
+
+color:white;
+
+animation:pulse 1.5s infinite;
+
+}
+
+.ai-loader h2{
+
+color:#00e5ff;
+
+margin-top:15px;
+
+}
+
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.1);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+.navbar{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+flex-wrap:wrap;
+
+margin-bottom:25px;
+
+}
+
+
+.navbar a{
+
+text-decoration:none;
+
+color:white;
+
+background:rgba(255,255,255,.12);
+
+padding:12px 20px;
+
+border-radius:15px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+
+.navbar a:hover{
+
+background:#00c6ff;
+
+transform:translateY(-5px);
+
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="navbar">
+
+<a href="/dashboard">🏠 Dashboard</a>
+
+<a href="/attendance">📷 Attendance</a>
+
+<a href="/students">👨‍🎓 Students</a>
+
+<a href="/register">➕ Register</a>
+
+<a href="/marks">📊 Marks</a>
+
+</div>
+    <div id="loader">
+
+<div class="ai-loader">
+
+🤖
+
+<h2>
+AI System Initializing...
+</h2>
+
+<p>
+Loading Face Recognition Engine
+</p>
+
+</div>
+
+</div>
+
+<div id="particles-js"></div>
+
+<div class="container">
+
+<div class="header">
+
+<div>
+
+<h1 class="logo">
+🤖 AI SMART CLASSROOM
+</h1>
+
+<p class="welcome">
+Welcome {{ username }}
+</p>
+
+</div>
+
+<div class="clock" id="clock">
+
+Loading...
+
+</div>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-user-graduate"></i>
+
+<h2>Total Students</h2>
+
+<h1 class="glow">
+{{ total_students }}
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-camera"></i>
+
+<h2>Total Attendance</h2>
+
+<h1 class="glow">
+{{ total_attendance }}
+</h1>
+
+</div>
+
+
+<div class="card">
+
+<i class="fa-solid fa-robot"></i>
+
+<h2>AI Status</h2>
+
+<h1 class="online">
+ONLINE
+</h1>
+
+</div>
+
+
+<!-- NEW AI SECURITY CARD -->
+
+<div class="card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h2>AI Security</h2>
+
+<h1 class="online">
+ACTIVE
+</h1>
+
+<p>
+✓ Face Recognition<br>
+✓ Liveness Detection<br>
+✓ Anti Proxy System
+</p>
+
+</div>
+</div>
+
+<div class="stats">
+
+<div class="stat-box">
+<h3>🎯 Face Recognition</h3>
+<p class="glow">ACTIVE</p>
+</div>
+
+<div class="stat-box">
+<h3>🛡️ Anti-Proxy</h3>
+<p class="glow">ENABLED</p>
+</div>
+
+<div class="stat-box">
+<h3>📷 Camera</h3>
+<p class="glow">READY</p>
+</div>
+
+<div class="stat-box">
+<h3>💾 Database</h3>
+<p class="glow">CONNECTED</p>
+</div>
+
+</div>
+<div class="system-status">
+
+<h2>🖥️ AI System Health</h2>
+
+<div class="status-grid">
+
+<div class="status-item">
+<span>📷 Camera</span>
+<span class="status-online">ONLINE</span>
+</div>
+
+<div class="status-item">
+<span>🤖 AI Engine</span>
+<span class="status-online">RUNNING</span>
+</div>
+
+<div class="status-item">
+<span>💾 Database</span>
+<span class="status-online">CONNECTED</span>
+</div>
+
+<div class="status-item">
+<span>🛡️ Security</span>
+<span class="status-online">ACTIVE</span>
+</div>
+
+</div>
+
+</div>
+<div class="activity-panel">
+
+<h2>📋 Live AI Activity</h2>
+
+<div class="activity-list">
+
+<div class="activity-item">
+<span>🟢 Face Detected</span>
+<small>09:20 AM</small>
+</div>
+
+<div class="activity-item">
+<span>✅ Attendance Marked</span>
+<small>09:21 AM</small>
+</div>
+
+<div class="activity-item">
+<span>🛡️ Liveness Verified</span>
+<small>09:22 AM</small>
+</div>
+
+<div class="activity-item">
+<span>💾 Database Updated</span>
+<small>09:23 AM</small>
+</div>
+
+</div>
+
+</div>
+<div class="analytics">
+
+<h2>📈 AI Analytics</h2>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>Present Today</h3>
+<h1>{{ present_today }}</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Absent Today</h3>
+<h1>{{ absent_today }}</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Attendance %</h3>
+<h1>{{ attendance_percentage }}%</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Total Subjects</h3>
+<h1>{{ total_subjects }}</h1>
+</div>
+
+</div>
+
+</div>
+<div class="analytics">
+
+<h2>📊 Attendance Overview</h2>
+
+<h3>Present Today: {{ present_today }}</h3>
+<h3>Absent Today: {{ absent_today }}</h3>
+
+<canvas id="attendanceChart" height="100"></canvas>
+
+</div>
+<div class="menu">
+
+<a href="/attendance">
+<button class="btn">
+📷 Take Attendance
+</button>
+</a>
+
+<a href="/register">
+<button class="btn">
+➕ Register Student
+</button>
+</a>
+
+<a href="/students">
+<button class="btn">
+👨‍🎓 View Students
+</button>
+</a>
+
+<a href="/ai_assistant" class="btn">🤖 AI Assistant</a>
+
+<a href="/attendance_history">
+<button class="btn">
+📋 Attendance History
+</button>
+</a>
+
+<form action="/attendance" method="GET">
+
+<label><b>📚 Select Subject</b></label><br><br>
+
+<select name="subject" class="btn">
+    <option value="Computer Networks">Computer Networks</option>
+    <option value="Operating System">Operating System</option>
+    <option value="DBMS">DBMS</option>
+    <option value="Artificial Intelligence">Artificial Intelligence</option>
+    <option value="Software Engineering">Software Engineering</option>
+    <option value="Design and Analysis of Algorithms">Design and Analysis of Algorithms (DAA)</option>
+</select>
+
+<br><br>
+
+<button type="submit" class="btn">
+📷 Start Attendance
+</button>
+
+</form>
+
+<a href="/marks">
+<button class="btn">
+📝 Student Marks
+</button>
+</a>
+
+</div>
+
+<div class="footer">
+
+<h3>
+🤖 AI Smart Classroom Assistant
+</h3>
+
+<p>
+Intelligent Classroom Automation System
+</p>
+
+
+<p>
+Powered by Python | Flask | OpenCV | Face Recognition | AI
+</p>
+
+<p style="margin-top:10px;">
+🛡️ Anti Proxy Attendance | 📷 Face Verification | ⚡ Smart Analytics
+</p>
+
+</div>
+<p style="margin-top:10px;">
+© 2026 AI Smart Classroom
+</p>
+
+</div>
+
+</div>
+<script>
+
+setTimeout(function(){
+
+document.getElementById("loader").style.display="none";
+
+},2000);
+
+</script>
+
+<script>
+
+function updateClock(){
+
+document.getElementById("clock").innerHTML=
+new Date().toLocaleString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+particlesJS("particles-js",{
+
+particles:{
+
+number:{
+value:120
+},
+
+color:{
+value:"#00ffff"
+},
+
+shape:{
+type:"circle"
+},
+
+opacity:{
+value:0.4
+},
+
+size:{
+value:3
+},
+
+line_linked:{
+enable:true,
+distance:150,
+color:"#00ffff",
+opacity:0.3,
+width:1
+},
+
+move:{
+enable:true,
+speed:2
+}
+
+},
+
+interactivity:{
+
+events:{
+
+onhover:{
+enable:true,
+mode:"grab"
+}
+
+},
+
+modes:{
+
+grab:{
+distance:180,
+line_linked:{
+opacity:0.8
+}
+}
+
+}
+
+}
+
+});
+const cards = document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mousemove", (e) => {
+
+        const rect = card.getBoundingClientRect();
+
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const rotateY = ((x / rect.width) - 0.5) * 18;
+        const rotateX = ((0.5 - y / rect.height)) * 18;
+
+        card.style.transform =
+        `perspective(1000px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        scale(1.03)`;
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform =
+        "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+    });
+
+});
+
+const ctx = document.getElementById("attendanceChart");
+
+
+new Chart(ctx, {
+    type: "bar",
+    data: {
+        labels: ["Present", "Absent"],
+        datasets: [{
+            label: "Today's Attendance",
+            data: ["{{ present_today }}", "{{ absent_today }}"]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+</script>

@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Sync | AI Smart Classroom</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(120deg, #172554, #4338ca, #6d28d9);
+            padding: 26px 5%;
+            border-bottom: 1px solid #4f46e5;
+        }
+
+        header h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        header p {
+            color: #ddd6fe;
+            font-size: 14px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .top h2 {
+            font-size: 25px;
+            color: #ffffff;
+        }
+
+        .top p {
+            margin-top: 8px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 18px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #818cf8;
+        }
+
+        .btn:hover {
+            filter: brightness(1.15);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .card, .panel {
+            background: #111c30;
+            border: 1px solid #293750;
+            border-radius: 14px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .label {
+            color: #a5b4fc;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .value {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .hint {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .panel {
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            color: #f8fafc;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .insight {
+            padding: 16px;
+            border-radius: 9px;
+            background: #172554;
+            border-left: 4px solid #818cf8;
+            color: #dbeafe;
+            line-height: 1.7;
+            margin: 13px 0;
+        }
+
+        .warning {
+            background: #352415;
+            border-left-color: #fb923c;
+            color: #fed7aa;
+        }
+
+        .positive {
+            background: #103326;
+            border-left-color: #34d399;
+            color: #bbf7d0;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #293750;
+        }
+
+        th {
+            background: #1e293b;
+            color: #c4b5fd;
+            font-size: 13px;
+        }
+
+        td {
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .empty {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 22px;
+            }
+
+            .card, .panel {
+                padding: 17px;
+            }
+
+            .top h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Smart Classroom</h1>
+    <p>Student Sync · Academic Intelligence Dashboard</p>
+</header>
+
+<main>
+
+    <section class="top">
+        <div>
+            <h2>Welcome, {{ username|default('Student', true) }}</h2>
+            <p>Review your attendance, subject marks and academic guidance.</p>
+        </div>
+
+        <a class="btn" href="{{ url_for('student_dashboard') }}">
+            ← Back to Dashboard
+        </a>
+    </section>
+
+    <section class="grid">
+        <article class="card">
+            <div class="label">Recent Attendance</div>
+            <div class="value">{{ attendance_percentage|default(0) }}%</div>
+            <p class="hint">Based on the attendance records loaded below.</p>
+        </article>
+
+        <article class="card">
+            <div class="label">Attendance Records</div>
+            <div class="value">{{ total_attendance|default(0) }}</div>
+            <p class="hint">Number of recent records available.</p>
+        </article>
+
+        <article class="card">
+            <div class="label">Average Marks</div>
+            <div class="value">{{ average_marks|default(0) }}</div>
+            <p class="hint">Average of the marks currently stored.</p>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h2>Academic Guidance</h2>
+
+        {% if total_attendance == 0 %}
+            <div class="insight">
+                <strong>Attendance data unavailable</strong><br>
+                No attendance records were found for this student.
+            </div>
+        {% elif attendance_percentage < 75 %}
+            <div class="insight warning">
+                <strong>Attendance needs attention</strong><br>
+                {{ attendance_percentage }}% of the loaded records are marked present.
+                Review your attendance with your teacher and plan how to improve it.
+            </div>
+        {% else %}
+            <div class="insight positive">
+                <strong>Attendance is on track in the recent records</strong><br>
+                {{ attendance_percentage }}% of the loaded records are marked present.
+                Continue attending classes regularly.
+            </div>
+        {% endif %}
+
+        {% if marks|length == 0 %}
+            <div class="insight">
+                <strong>Marks data unavailable</strong><br>
+                Subject marks have not been recorded yet.
+            </div>
+        {% elif average_marks < 50 %}
+            <div class="insight warning">
+                <strong>Additional academic support may help</strong><br>
+                Your stored marks average is {{ average_marks }}.
+                Consider extra practice and discuss challenging topics with your teacher.
+            </div>
+        {% else %}
+            <div class="insight positive">
+                <strong>Review your subject-wise performance</strong><br>
+                Your stored marks average is {{ average_marks }}.
+                Review the subject results below to identify areas for improvement.
+            </div>
+        {% endif %}
+
+        <p class="hint">
+            These recommendations use explainable rules based on stored records.
+            They are not predictions from a trained AI model. Attendance currently
+            uses up to the 10 most recent records.
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Recent Attendance</h2>
+
+        {% if attendance %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in attendance %}
+                        <tr>
+                            <td>{{ item['subject'] or '-' }}</td>
+                            <td>{{ item['date'] or '-' }}</td>
+                            <td>{{ item['time'] or '-' }}</td>
+                            <td>{{ item['status'] or '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty">No attendance records are available yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Subject Marks</h2>
+
+        {% if marks %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in marks %}
+                        <tr>
+                            <td>{{ item['subject'] or '-' }}</td>
+                            <td>{{ item['marks'] if item['marks'] is not none else '-' }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty">No subject marks are available yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>AI Academic Insights</h2>
+        
+<section class="grid">
+    <article class="card">
+        <div class="label">Needs Attention</div>
+        <div class="value" style="color:#fb923c;">
+            {{ subjects_needing_attention|default(0) }}
+        </div>
+        <p class="hint">Subjects below 50 marks</p>
+    </article>
+
+    <article class="card">
+        <div class="label">Improving</div>
+        <div class="value" style="color:#facc15;">
+            {{ subjects_improving|default(0) }}
+        </div>
+        <p class="hint">Subjects with 50–74 marks</p>
+    </article>
+
+    <article class="card">
+        <div class="label">Doing Well</div>
+        <div class="value" style="color:#34d399;">
+            {{ subjects_doing_well|default(0) }}
+        </div>
+        <p class="hint">Subjects with 75 marks or more</p>
+    </article>
+</section>
+
+        <p class="hint">
+            Subject-specific guidance based on your recorded marks.
+        </p>
+
+        {% if subject_insights is defined and subject_insights %}
+            {% for insight in subject_insights %}
+                <div class="insight {% if insight.level == 'support' %}warning{% elif insight.level == 'good' %}positive{% endif %}">
+                    <strong>{{ insight.subject }} — {{ insight.marks }} marks</strong>
+                    <br>
+                    {{ insight.message }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="insight">
+                <strong>Subject insights</strong><br>
+                This section will display subject-wise guidance when the
+                subject_insights data is supplied by the application.
+            </div>
+        {% endif %}
+    </section>
+
+</main>
+
+<footer>
+    AI Smart Classroom Assistant · Student Sync
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Classroom 2.0</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --bg:#f5f7fb; --panel:#fff; --text:#17233d;
+  --muted:#78849a; --primary:#5267e8; --line:#e8edf5;
+  --green:#18a779; --orange:#ee9b3d; --purple:#8b63d9;
+}
+* { box-sizing:border-box }
+body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);color:var(--text) }
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {width:245px;background:#fff;border-right:1px solid var(--line);
+ padding:25px 16px;flex-shrink:0}
+.brand {font-size:21px;font-weight:800;margin:0 8px 7px}
+.brand span {color:var(--primary)}
+.tagline {font-size:12px;color:var(--muted);margin:0 8px 30px}
+.section {font-size:10px;letter-spacing:1.3px;color:#9aa4b5;
+ padding:15px 10px 8px;font-weight:800}
+.nav {width:100%;border:0;background:transparent;text-align:left;
+ padding:12px;border-radius:10px;color:#66738a;margin:2px 0;
+ display:flex;gap:12px;align-items:center}
+.nav:hover,.nav.active {background:#eef0ff;color:var(--primary)}
+.nav .ico {width:22px;text-align:center;font-size:17px}
+.side-note {margin:30px 5px 0;padding:15px;border-radius:13px;
+ background:#f0f3ff;font-size:12px;line-height:1.6;color:#65719a}
+main {flex:1;min-width:0;padding:24px 30px}
+.topbar {display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:28px}
+h1 {font-size:25px;margin:0 0 7px}
+.subtitle {font-size:13px;color:var(--muted)}
+.top-actions {display:flex;gap:10px;align-items:center}
+.pill {border:1px solid var(--line);background:white;border-radius:10px;
+ padding:10px 13px;color:var(--text)}
+.avatar {width:38px;height:38px;display:grid;place-items:center;
+ background:#e4e8ff;color:#495cce;border-radius:50%;font-weight:800}
+.grid {display:grid;gap:17px}
+.stats {grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}
+.card {background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:20px;min-width:0}
+.stat-head {display:flex;justify-content:space-between;align-items:center}
+.stat-icon {width:42px;height:42px;border-radius:12px;display:grid;
+ place-items:center;font-size:20px}
+.blue {background:#edf0ff;color:#5267e8}
+.green {background:#e5f8ef;color:#18a779}
+.orange {background:#fff2df;color:#d98524}
+.purple {background:#f1eaff;color:#8b63d9}
+.stat-label {font-size:12px;color:var(--muted);margin-top:18px}
+.stat-value {font-size:29px;font-weight:800;margin:5px 0}
+.stat-foot {font-size:11px;color:var(--muted)}
+.good {color:var(--green)}
+.middle {grid-template-columns:1.6fr 1fr;margin-bottom:20px}
+.bottom {grid-template-columns:1.25fr 1fr}
+.card-title {font-size:15px;font-weight:750}
+.card-sub {font-size:12px;color:var(--muted);margin-top:6px}
+.chart-wrap {height:245px;margin-top:20px}
+.chart-wrap.small {height:215px}
+.header-row {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.link-btn {border:0;background:transparent;color:var(--primary);
+ font-size:12px;font-weight:700}
+table {width:100%;border-collapse:collapse;margin-top:17px;font-size:12px}
+th {text-align:left;color:var(--muted);font-weight:600;background:#fafbfe}
+th,td {padding:13px 8px;border-bottom:1px solid var(--line)}
+.status {border-radius:20px;padding:5px 8px;font-size:10px;font-weight:700}
+.status.ok {background:#e5f8ef;color:#16845f}
+.status.warn {background:#fff2df;color:#b87420}
+.status.risk {background:#ffe9e9;color:#c34d55}
+.alert {display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.alert:last-child {border-bottom:0}
+.alert-icon {width:36px;height:36px;flex-shrink:0;display:grid;
+ place-items:center;background:#fff2df;border-radius:10px}
+.alert strong {font-size:12px}
+.alert p {font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0}
+.page {display:none}
+.page.active {display:block}
+.feature-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.feature {padding:22px}
+.feature h3 {font-size:15px;margin:12px 0 7px}
+.feature p {font-size:12px;color:var(--muted);line-height:1.6}
+.field {display:block;width:100%;padding:12px;border:1px solid var(--line);
+ border-radius:9px;margin:10px 0;background:white}
+.primary {background:var(--primary);color:white;border:0;
+ padding:11px 15px;border-radius:9px;font-weight:700}
+.secondary {background:#eef0ff;color:var(--primary);border:0;
+ padding:10px 13px;border-radius:9px;font-weight:700}
+.output {background:#f7f8fc;border-radius:10px;padding:14px;
+ font-size:13px;line-height:1.7;white-space:pre-wrap;margin-top:14px}
+.mobile-menu {display:none}
+@media(max-width:1050px) {
+ .stats {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .middle,.bottom {grid-template-columns:1fr}
+}
+@media(max-width:700px) {
+ .sidebar {display:none;position:fixed;z-index:5;inset:0 auto 0 0;
+ overflow:auto;box-shadow:0 0 0 100vmax #17233d55}
+ .sidebar.open {display:block}
+ main {padding:17px 13px}
+ .topbar {align-items:flex-start}
+ .mobile-menu {display:block}
+ .top-actions .pill {display:none}
+ .stats {gap:10px}
+ .card {padding:15px}
+ .stat-value {font-size:24px}
+ .feature-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">Student<span>Sync</span></div>
+  <div class="tagline">SMART CLASSROOM 2.0</div>
+
+  <div class="section">WORKSPACE</div>
+  <button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+  <button class="nav" data-page="attendance"><span class="ico">◷</span>Attendance</button>
+  <button class="nav" data-page="academics"><span class="ico">▤</span>Marks & Academics</button>
+  <button class="nav" data-page="analytics"><span class="ico">◈</span>AI Analytics</button>
+
+  <div class="section">AI LEARNING</div>
+  <button class="nav" data-page="tutor"><span class="ico">✧</span>AI Study Tutor</button>
+  <button class="nav" data-page="quizzes"><span class="ico">☷</span>Quiz Generator</button>
+
+  <div class="section">MANAGEMENT</div>
+  <button class="nav" data-page="reports"><span class="ico">▧</span>Reports</button>
+  <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings & Security</button>
+
+  <div class="side-note"><strong>✦ Learning with AI</strong><br>
+  Personalized learning support, academic insights, and classroom tools in one place.</div>
+</aside>
+
+<main>
+<header class="topbar">
+  <div style="display:flex;gap:12px;align-items:flex-start">
+    <button class="pill mobile-menu" id="menuBtn">☰</button>
+    <div>
+      <h1 id="pageTitle">Dashboard Overview</h1>
+      <div class="subtitle" id="pageSub">Your classroom at a glance. Let's make today productive.</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="pill" onclick="showPage('reports')">▤ Reports</button>
+    <button class="pill" onclick="showPage('settings')">⚙</button>
+    <div class="avatar">S</div>
+  </div>
+</header>
+
+<section class="page active" id="dashboard">
+  <div class="grid stats">
+    <div class="card">
+      <div class="stat-head"><span class="stat-icon blue">♙</span><span class="good">● Active</span></div>
+      <div class="stat-label">Total Students</div><div class="stat-value" id="studentCount">120</div>
+      <div class="stat-foot">Sample dashboard data</div>
+    </div>
+    <div class="card">
+      <div class="stat-head"><span class="stat-icon green">✓</span><span class="good">Today</span></div>
+      <div class="stat-label">Attendance Rate</div><div class="stat-value">92%</div>
+      <div class="stat-foot">Illustrative sample figure</div>
+    </div>
+    <div class="card">
+      <div class="stat-head"><span class="stat-icon orange">▤</span><span>Academics</span></div>
+      <div class="stat-label">Average Marks</div><div class="stat-value">78%</div>
+      <div class="stat-foot">Illustrative sample figure</div>
+    </div>
+    <div class="card">
+      <div class="stat-head"><span class="stat-icon purple">✧</span><span>AI</span></div>
+      <div class="stat-label">Support Alerts</div><div class="stat-value" id="alertCount">3</div>
+      <div class="stat-foot">Sample alerts for demonstration</div>
+    </div>
+  </div>
+
+  <div class="grid middle">
+    <div class="card">
+      <div class="header-row"><div><div class="card-title">Academic Performance</div>
+      <div class="card-sub">Illustrative subject-wise average scores</div></div>
+      <span class="status ok">Overview</span></div>
+      <div class="chart-wrap"><canvas id="performanceChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Attendance Overview</div>
+      <div class="card-sub">Illustrative attendance distribution</div>
+      <div class="chart-wrap small"><canvas id="attendanceChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid bottom">
+    <div class="card">
+      <div class="header-row"><div><div class="card-title">Recent Students</div>
+      <div class="card-sub">Example records — replace with database data</div></div>
+      <button class="link-btn" onclick="showPage('academics')">View academics →</button></div>
+      <table><thead><tr><th>STUDENT</th><th>ATTENDANCE</th><th>STATUS</th></tr></thead>
+      <tbody id="studentTable">
+      <tr><td>Student A</td><td>95%</td><td><span class="status ok">Good</span></td></tr>
+      <tr><td>Student B</td><td>72%</td><td><span class="status warn">Review</span></td></tr>
+      <tr><td>Student C</td><td>61%</td><td><span class="status risk">Low</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="card-title">Academic Support</div>
+      <div class="card-sub">Illustrative alerts, not actual model predictions</div>
+      <div class="alert"><div class="alert-icon">◷</div><div><strong>Attendance needs review</strong><p>Example: check whether a student needs attendance support.</p></div></div>
+      <div class="alert"><div class="alert-icon">▤</div><div><strong>Assessment follow-up</strong><p>Example: review quiz results and identify topics to practise.</p></div></div>
+      <div class="alert"><div class="alert-icon">✧</div><div><strong>Learning support</strong><p>Example: suggest additional resources after teacher review.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="attendance">
+  <div class="card">
+    <div class="card-title">Attendance Management</div>
+    <div class="card-sub">Record and review a sample attendance entry.</div>
+    <input class="field" id="attName" placeholder="Student name or ID">
+    <select class="field" id="attStatus"><option>Present</option><option>Absent</option><option>Late</option></select>
+    <button class="primary" onclick="addAttendance()">Add attendance entry</button>
+    <div id="attendanceOutput" class="output">No new entries yet.</div>
+    <p class="card-sub">This initial UI stores entries in browser memory only. Database integration comes next.</p>
+  </div>
+</section>
+
+<section class="page" id="academics">
+  <div class="card">
+    <div class="card-title">Marks & Academics</div>
+    <div class="card-sub">Enter a sample mark to calculate a percentage.</div>
+    <input class="field" id="markName" placeholder="Student name or ID">
+    <input class="field" id="markSubject" placeholder="Subject">
+    <input class="field" id="markValue" type="number" min="0" placeholder="Marks obtained">
+    <input class="field" id="markTotal" type="number" min="1" placeholder="Maximum marks">
+    <button class="primary" onclick="calculateMark()">Calculate result</button>
+    <div id="markOutput" class="output">Enter marks to see the result.</div>
+  </div>
+</section>
+
+<section class="page" id="analytics">
+  <div class="grid feature-grid">
+    <div class="card feature"><div class="stat-icon purple">✧</div><h3>Academic Risk Review</h3>
+      <p>Review attendance and assessment results to find students who may benefit from support.</p>
+      <button class="secondary" onclick="runDemoRisk()">Run sample analysis</button>
+      <div class="output" id="riskOutput">No analysis run.</div></div>
+    <div class="card feature"><div class="stat-icon green">◈</div><h3>Learning Insights</h3>
+      <p>Use evidence from attendance and assessments to guide teacher support.</p>
+      <button class="secondary" onclick="document.getElementById('insightOutput').textContent='Review subject scores, attendance trends, and recent quiz results together. These sample insights are not connected to the database yet.'">Generate sample insight</button>
+      <div class="output" id="insightOutput">Insights will appear here.</div></div>
+  </div>
+</section>
+
+<section class="page" id="tutor">
+  <div class="card">
+    <div class="card-title">AI Study Tutor</div>
+    <div class="card-sub">Ask a question about your course material.</div>
+    <textarea class="field" id="tutorQuestion" rows="4" placeholder="Example: Explain computer network jitter in simple terms."></textarea>
+    <button class="primary" onclick="askTutor()">Submit question</button>
+    <div class="output" id="tutorOutput">The AI service has not been connected yet.</div>
+    <p class="card-sub">A real RAG tutor requires a backend, document retrieval, and an AI model. This screen does not pretend to provide AI-generated answers yet.</p>
+  </div>
+</section>
+
+<section class="page" id="quizzes">
+  <div class="card">
+    <div class="card-title">Quiz Generator</div>
+    <div class="card-sub">Prepare a draft quiz for a subject or topic.</div>
+    <input class="field" id="quizSubject" placeholder="Subject or topic">
+    <select class="field" id="quizLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+    <button class="primary" onclick="makeQuiz()">Create sample quiz draft</button>
+    <div class="output" id="quizOutput">Your draft will appear here.</div>
+    <p class="card-sub">This creates a local sample draft. AI generation and saving quiz attempts require backend integration.</p>
+  </div>
+</section>
+
+<section class="page" id="reports">
+  <div class="card">
+    <div class="card-title">Reports & Exports</div>
+    <div class="card-sub">Download the sample attendance entries recorded in this browser session.</div>
+    <button class="primary" onclick="downloadCSV()">Export attendance CSV</button>
+    <div id="reportOutput" class="output">No export created yet.</div>
+  </div>
+</section>
+
+<section class="page" id="settings">
+  <div class="grid feature-grid">
+    <div class="card"><div class="card-title">Security Checklist</div>
+      <p class="card-sub">Before deployment, verify each item in your backend.</p>
+      <div class="alert"><div>✓</div><div><strong>Password hashing</strong><p>Never store plain-text passwords.</p></div></div>
+      <div class="alert"><div>✓</div><div><strong>Role-based permissions</strong><p>Check permissions on every protected server route.</p></div></div>
+      <div class="alert"><div>✓</div><div><strong>Audit logging</strong><p>Record sensitive academic record changes.</p></div></div>
+    </div>
+    <div class="card"><div class="card-title">Application Information</div>
+      <p class="card-sub">Smart Classroom Assistant 2.0</p>
+      <div class="output">Interface: Active<br>Backend integration: Pending<br>Database integration: Pending<br>AI services: Pending<br>Mode: Local prototype</div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const pageNames = {
+ dashboard:["Dashboard Overview","Your classroom at a glance. Let's make today productive."],
+ attendance:["Attendance Management","Review and record classroom attendance."],
+ academics:["Marks & Academics","Review assessments and student performance."],
+ analytics:["AI Academic Analytics","Explore evidence-based academic support."],
+ tutor:["AI Study Tutor","Learn from course material with guided assistance."],
+ quizzes:["Quiz Generator","Prepare quizzes and practice assessments."],
+ reports:["Reports & Exports","Export and review classroom records."],
+ settings:["Settings & Security","Review the platform's security requirements."]
+};
+const attendanceEntries=[];
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
+ document.getElementById("pageTitle").textContent=pageNames[id][0];
+ document.getElementById("pageSub").textContent=pageNames[id][1];
+ document.getElementById("sidebar").classList.remove("open");
+ if(id==="dashboard") drawCharts();
+}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>showPage(n.dataset.page)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+
+let charts=[];
+function drawCharts(){
+ if(!window.Chart)return;
+ charts.forEach(c=>c.destroy());charts=[];
+ const p=document.getElementById("performanceChart");
+ const a=document.getElementById("attendanceChart");
+ if(!p||!a)return;
+ charts.push(new Chart(p,{type:"bar",data:{labels:["Python","Java","Networks","DBMS","AI/ML"],datasets:[{label:"Average marks (%)",data:[82,74,78,85,72],backgroundColor:"#6678eb",borderRadius:7}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100}}}}));
+ charts.push(new Chart(a,{type:"doughnut",data:{labels:["Present","Absent","Late"],datasets:[{data:[82,12,6],backgroundColor:["#18a779","#ee7777","#eead4a"],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom"}}}}));
+}
+function addAttendance(){
+ const name=document.getElementById("attName").value.trim();
+ const status=document.getElementById("attStatus").value;
+ if(!name){alert("Enter a student name or ID.");return}
+ attendanceEntries.push({name,status,date:new Date().toLocaleDateString()});
+ document.getElementById("attendanceOutput").textContent=attendanceEntries.map(x=>`${x.date} | ${x.name} | ${x.status}`).join("\n");
+ document.getElementById("attName").value="";
+}
+function calculateMark(){
+ const name=document.getElementById("markName").value.trim();
+ const subject=document.getElementById("markSubject").value.trim();
+ const score=Number(document.getElementById("markValue").value);
+ const total=Number(document.getElementById("markTotal").value);
+ if(!name||!subject||!Number.isFinite(score)||!Number.isFinite(total)||total<=0||score<0||score>total){alert("Enter valid student, subject, marks and maximum marks.");return}
+ document.getElementById("markOutput").textContent=`Student: ${name}\nSubject: ${subject}\nScore: ${score}/${total}\nPercentage: ${(score/total*100).toFixed(1)}%`;
+}
+function runDemoRisk(){
+ document.getElementById("riskOutput").textContent="Sample rule-based review:\n\nIf attendance is below your institution's configured threshold or recent assessment scores are declining, ask a teacher to review the student's situation.\n\nThis is an illustrative rule, not a trained machine-learning prediction.";
+}
+function askTutor(){
+ const q=document.getElementById("tutorQuestion").value.trim();
+ document.getElementById("tutorOutput").textContent=q?
+ "Your question has been captured in this interface:\n"+q+"\n\nConnect a document-retrieval and language-model backend to generate a grounded answer with source references.":
+ "Please enter a question first.";
+}
+function makeQuiz(){
+ const topic=document.getElementById("quizSubject").value.trim();
+ const level=document.getElementById("quizLevel").value;
+ document.getElementById("quizOutput").textContent=topic?
+ `Draft quiz\nTopic: ${topic}\nLevel: ${level}\n\n1. What is ${topic}?\nA. Option A\nB. Option B\nC. Option C\nD. Option D\n\nTeacher review required. Replace these placeholders with generated and validated questions before publishing.`:
+ "Enter a subject or topic first.";
+}
+function downloadCSV(){
+ if(!attendanceEntries.length){document.getElementById("reportOutput").textContent="Add an attendance entry before exporting.";return}
+ const rows=[["Date","Student","Status"],...attendanceEntries.map(x=>[x.date,x.name,x.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"}));
+ const link=document.createElement("a");link.href=url;link.download="attendance_sample.csv";link.click();URL.revokeObjectURL(url);
+ document.getElementById("reportOutput").textContent="Sample CSV exported.";
+}
+drawCharts();
+</script>
+</body>
+</html>

@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendance History | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+    radial-gradient(circle at 10% 10%, rgba(37,99,235,.08), transparent 25%),
+    radial-gradient(circle at 90% 90%, rgba(124,58,237,.08), transparent 25%),
+    #f5f7fb;
+
+    color: #172033;
+}
+
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.header {
+
+    min-height: 75px;
+
+    padding: 0 5%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    background: linear-gradient(135deg,#07111f,#172554);
+
+    color: white;
+
+    box-shadow: 0 5px 25px rgba(0,0,0,.15);
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.brand-icon {
+
+    width: 43px;
+
+    height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+
+    font-size: 21px;
+}
+
+.brand h2 {
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+.brand small {
+
+    display: block;
+
+    color: #a5b4fc;
+
+    font-size: 10px;
+
+    margin-top: 2px;
+
+    letter-spacing: .5px;
+}
+
+
+/* ============================= */
+/* MAIN CONTAINER */
+/* ============================= */
+
+.container {
+
+    width: 90%;
+
+    max-width: 1250px;
+
+    margin: 30px auto 45px;
+}
+
+
+/* ============================= */
+/* PAGE INTRO */
+/* ============================= */
+
+.page-intro {
+
+    padding: 25px 28px;
+
+    border-radius: 19px;
+
+    background: linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #4f46e5
+    );
+
+    color: white;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow: 0 15px 35px rgba(37,99,235,.18);
+}
+
+.page-intro::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 220px;
+
+    height: 220px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.08);
+
+    right: -70px;
+
+    top: -90px;
+}
+
+.page-intro h1 {
+
+    font-size: 25px;
+
+    margin-bottom: 7px;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+.page-intro p {
+
+    color: #dbeafe;
+
+    font-size: 12px;
+
+    position: relative;
+
+    z-index: 1;
+}
+
+
+/* ============================= */
+/* SEARCH */
+/* ============================= */
+
+.search-panel {
+
+    margin-top: 20px;
+
+    background: white;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid #e5eaf2;
+
+    box-shadow: 0 8px 25px rgba(15,23,42,.05);
+}
+
+.search-title {
+
+    color: #334155;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 9px;
+}
+
+.search-form {
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+}
+
+.search-box {
+
+    position: relative;
+
+    flex: 1;
+}
+
+.search-box input {
+
+    width: 100%;
+
+    padding: 14px 16px 14px 43px;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 11px;
+
+    background: #f8fafc;
+
+    color: #334155;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: .25s;
+}
+
+.search-box input:focus {
+
+    background: white;
+
+    border-color: #3b82f6;
+
+    box-shadow: 0 0 0 3px rgba(59,130,246,.10);
+}
+
+.search-icon {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+}
+
+.search-button {
+
+    padding: 13px 20px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.clear-button {
+
+    padding: 13px 16px;
+
+    border-radius: 10px;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* ============================= */
+/* TABLE HEADING */
+/* ============================= */
+
+.table-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin: 28px 0 14px;
+}
+
+.table-heading h3 {
+
+    color: #172554;
+
+    font-size: 18px;
+}
+
+.table-heading span {
+
+    color: #64748b;
+
+    font-size: 11px;
+}
+
+
+/* ============================= */
+/* STUDENT CARD */
+/* ============================= */
+
+.student-attendance-card {
+
+    margin-bottom: 25px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    border: 1px solid #e5eaf2;
+
+    box-shadow: 0 8px 25px rgba(15,23,42,.06);
+
+    overflow: hidden;
+}
+
+
+/* ============================= */
+/* STUDENT HEADER */
+/* ============================= */
+
+.student-header {
+
+    padding: 20px 24px;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #eef2ff
+    );
+
+    border-bottom: 1px solid #dbeafe;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.student-info {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+.student-avatar {
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color: white;
+
+    font-size: 22px;
+}
+
+.student-header h2 {
+
+    color: #172554;
+
+    font-size: 18px;
+
+    margin-bottom: 6px;
+}
+
+.student-header p {
+
+    color: #64748b;
+
+    font-size: 11px;
+
+    margin: 3px 0;
+}
+
+.student-header strong {
+
+    color: #334155;
+}
+
+
+/* ============================= */
+/* ATTENDANCE TABLE */
+/* ============================= */
+
+.table-container {
+
+    overflow-x: auto;
+
+    padding: 0 20px 20px;
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 15px;
+}
+
+thead {
+
+    background: #172554;
+}
+
+th {
+
+    padding: 13px;
+
+    color: white;
+
+    font-size: 11px;
+
+    text-align: center;
+
+    font-weight: 600;
+}
+
+td {
+
+    padding: 13px;
+
+    text-align: center;
+
+    color: #475569;
+
+    font-size: 11px;
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+tbody tr:hover {
+
+    background: #f8fafc;
+}
+
+tbody tr:last-child td {
+
+    border-bottom: none;
+}
+
+
+/* ============================= */
+/* STATUS */
+/* ============================= */
+
+.status {
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+.present {
+
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.absent {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+}
+
+
+/* ============================= */
+/* NO RECORDS */
+/* ============================= */
+
+.no-attendance {
+
+    padding: 30px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.no-students {
+
+    margin-top: 20px;
+
+    padding: 45px;
+
+    background: white;
+
+    border-radius: 17px;
+
+    border: 1px solid #e5eaf2;
+
+    text-align: center;
+}
+
+.no-students h3 {
+
+    color: #475569;
+
+    margin-bottom: 8px;
+}
+
+.no-students p {
+
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+
+/* ============================= */
+/* BUTTONS */
+/* ============================= */
+
+.actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.action-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 12px 17px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    transition: .25s;
+}
+
+.csv {
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+}
+
+.excel {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+}
+
+.back {
+
+    background: #172554;
+
+    color: white;
+
+    border: 1px solid #172554;
+}
+
+.action-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(15,23,42,.10);
+}
+
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+.footer {
+
+    margin-top: 35px;
+
+    text-align: center;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* ============================= */
+/* MOBILE */
+/* ============================= */
+
+@media(max-width:700px) {
+
+    .header {
+
+        padding: 0 18px;
+    }
+
+    .brand h2 {
+
+        font-size: 15px;
+    }
+
+    .brand small {
+
+        display: none;
+    }
+
+    .container {
+
+        width: 94%;
+
+        margin-top: 20px;
+    }
+
+    .page-intro {
+
+        padding: 22px;
+    }
+
+    .page-intro h1 {
+
+        font-size: 21px;
+    }
+
+    .search-form {
+
+        flex-direction: column;
+    }
+
+    .search-box {
+
+        width: 100%;
+    }
+
+    .search-button,
+    .clear-button {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .table-heading {
+
+        align-items: flex-start;
+
+        gap: 8px;
+
+        flex-direction: column;
+    }
+
+    .student-header {
+
+        padding: 17px;
+    }
+
+    .student-info {
+
+        gap: 10px;
+    }
+
+    .student-avatar {
+
+        width: 42px;
+
+        height: 42px;
+
+        font-size: 18px;
+    }
+
+    .student-header h2 {
+
+        font-size: 15px;
+    }
+
+    .actions {
+
+        flex-direction: column;
+    }
+
+    .action-btn {
+
+        width: 100%;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================= -->
+<!-- HEADER -->
+<!-- ============================= -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🕒
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <small>
+                ATTENDANCE MANAGEMENT
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ============================= -->
+<!-- MAIN -->
+<!-- ============================= -->
+
+<div class="container">
+
+
+    <!-- PAGE INTRO -->
+
+    <div class="page-intro">
+
+        <h1>
+            📋 Attendance History
+        </h1>
+
+        <p>
+            View individual attendance records for every student.
+        </p>
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- SEARCH -->
+    <!-- ============================= -->
+
+    <div class="search-panel">
+
+        <div class="search-title">
+            🔎 Search Attendance Records
+        </div>
+
+        <form
+            method="GET"
+            action="/attendance_history"
+            class="search-form"
+        >
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    🔍
+                </span>
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by student name or USN..."
+                    value="{{ search }}"
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="search-button"
+            >
+                🔍 Search
+            </button>
+
+
+            {% if search %}
+
+            <a
+                href="/attendance_history"
+                class="clear-button"
+            >
+                ✕ Clear
+            </a>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- TABLE HEADING -->
+    <!-- ============================= -->
+
+    <div class="table-heading">
+
+        <h3>
+            🗂️ Student-wise Attendance
+        </h3>
+
+        <span>
+            Each student shown separately
+        </span>
+
+    </div>
+
+
+
+    <!-- ============================= -->
+    <!-- STUDENTS -->
+    <!-- ============================= -->
+
+    {% if students %}
+
+
+        {% for student in students %}
+
+
+        <!-- ============================= -->
+        <!-- ONE STUDENT CARD -->
+        <!-- ============================= -->
+
+        <div class="student-attendance-card">
+
+
+            <!-- STUDENT INFORMATION -->
+
+            <div class="student-header">
+
+                <div class="student-info">
+
+
+                    <div class="student-avatar">
+                        👨‍🎓
+                    </div>
+
+
+                    <div>
+
+                        <h2>
+                            {{ student.name }}
+                        </h2>
+
+                        <p>
+                            USN:
+                            <strong>
+                                {{ student.roll }}
+                            </strong>
+                        </p>
+
+                        <p>
+                            Department:
+                            <strong>
+                                {{ student.department }}
+                            </strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ============================= -->
+            <!-- STUDENT'S OWN ATTENDANCE -->
+            <!-- ============================= -->
+
+            {% if student.records %}
+
+
+            <div class="table-container">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Subject
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Time
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for record in student.records %}
+
+
+                        <tr>
+
+
+                            <td>
+                                {{ record[0] }}
+                            </td>
+
+
+                            <td>
+                                {{ record[1] }}
+                            </td>
+
+
+                            <td>
+
+                                {% if record[2] %}
+
+                                    {{ record[2] }}
+
+                                {% else %}
+
+                                    —
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if record[3] == "Present" %}
+
+                                    <span class="status present">
+                                        ✓ Present
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="status absent">
+                                        ✕ Absent
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+            {% else %}
+
+
+            <div class="no-attendance">
+
+                📭 No attendance records available for this student.
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    {% else %}
+
+
+        <!-- NO STUDENTS -->
+
+        <div class="no-students">
+
+            <h3>
+                🔍 No students found
+            </h3>
+
+            {% if search %}
+
+            <p>
+                No student matches "{{ search }}"
+            </p>
+
+            {% else %}
+
+            <p>
+                No student attendance records available.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+
+    {% endif %}
+
+
+
+    <!-- ============================= -->
+    <!-- ACTION BUTTONS -->
+    <!-- ============================= -->
+
+    <div class="actions">
+
+
+        <a
+            href="/download_attendance"
+            class="action-btn csv"
+        >
+
+            📄 Download CSV
+
+        </a>
+
+
+        <a
+            href="/export_excel"
+            class="action-btn excel"
+        >
+
+            📊 Export to Excel
+
+        </a>
+
+
+        <a
+            href="/teacher_dashboard"
+            class="action-btn back"
+        >
+
+            ← Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 AI Smart Classroom
+        • Intelligent • Secure • Connected
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ============================= -->
+<!-- LIVE SEARCH -->
+<!-- ============================= -->
+
+<script>
+
+const searchInput =
+    document.querySelector(
+        '.search-box input'
+    );
+
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        'keyup',
+        function () {
+
+            let filter =
+                this.value.toLowerCase().trim();
+
+            const cards =
+                document.querySelectorAll(
+                    '.student-attendance-card'
+                );
+
+
+            cards.forEach(
+                function (card) {
+
+                    let text =
+                        card.innerText.toLowerCase();
+
+                    if (
+                        text.includes(filter)
+                    ) {
+
+                        card.style.display = '';
+
+                    } else {
+
+                        card.style.display = 'none';
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+
+</body>
+
+</html>

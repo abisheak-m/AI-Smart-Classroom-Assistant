@@ -1,0 +1,32 @@
+
+# Python environment and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Student and attendance data
+students.csv
+attendance.csv
+marks.csv
+attendance_report.xlsx
+attendance_proofs/
+
+# Biometric data
+face_encodings.pkl
+
+# Generated files
+*.log
+.DS_Store
+Thumbs.db

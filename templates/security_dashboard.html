@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Security Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #07111f, #172554);
+            color: white;
+            padding: 22px 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #1e3a8a,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+
+            box-shadow: 0 12px 30px rgba(37,99,235,.18);
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+
+            border: 1px solid #e5eaf2;
+
+            box-shadow: 0 7px 20px rgba(15,23,42,.06);
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #172554;
+        }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 17px;
+
+            border: 1px solid #e5eaf2;
+
+            box-shadow: 0 7px 20px rgba(15,23,42,.05);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .content-header h2 {
+            font-size: 20px;
+            color: #172554;
+        }
+
+        .security-status {
+            background: #dcfce7;
+            color: #15803d;
+
+            padding: 8px 14px;
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+
+            padding: 14px;
+            text-align: left;
+
+            font-size: 12px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eef2f7;
+
+            font-size: 13px;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .teacher {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .student {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .action {
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .timestamp {
+            color: #64748b;
+            white-space: nowrap;
+        }
+
+        .buttons {
+            margin-top: 22px;
+
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+
+            padding: 11px 17px;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #172554;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+
+        @media(max-width: 800px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h2>🛡️ AI Smart Classroom</h2>
+
+    <div class="badge">
+        🔐 Security Center
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>🔐 Security Dashboard</h1>
+
+        <p>
+            Monitor authentication and security activity
+            across the AI Smart Classroom system.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">📋</div>
+
+            <div class="stat-title">
+                Total Security Events
+            </div>
+
+            <div class="stat-value">
+                {{ total_logs }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">👨‍🏫</div>
+
+            <div class="stat-title">
+                Teacher Activities
+            </div>
+
+            <div class="stat-value">
+                {{ teacher_logs }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">👨‍🎓</div>
+
+            <div class="stat-title">
+                Student Activities
+            </div>
+
+            <div class="stat-value">
+                {{ student_logs }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">🕐</div>
+
+            <div class="stat-title">
+                Today's Events
+            </div>
+
+            <div class="stat-value">
+                {{ today_logs }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT ACTIVITY -->
+
+    <div class="content">
+
+        <div class="content-header">
+
+            <h2>
+                📊 Recent Security Activity
+            </h2>
+
+            <div class="security-status">
+                🟢 SYSTEM MONITORED
+            </div>
+
+        </div>
+
+
+        {% if logs %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                        <th>Timestamp</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for log in logs %}
+
+                    <tr>
+
+                        <td>
+                            <strong>{{ log[0] }}</strong>
+                        </td>
+
+                        <td>
+
+                            {% if log[1] == "teacher" %}
+
+                            <span class="role teacher">
+                                👨‍🏫 Teacher
+                            </span>
+
+                            {% else %}
+
+                            <span class="role student">
+                                👨‍🎓 Student
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="action">
+                            {{ log[2] }}
+                        </td>
+
+                        <td class="timestamp">
+                            {{ log[3] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            🔐
+
+            <h3>
+                No security events yet
+            </h3>
+
+            <p>
+                Activity will appear here when users
+                perform actions in the system.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="buttons">
+
+            <a href="/audit_logs"
+               class="btn btn-primary">
+                📋 View All Audit Logs
+            </a>
+
+            <a href="/teacher_dashboard"
+               class="btn btn-secondary">
+                ← Teacher Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

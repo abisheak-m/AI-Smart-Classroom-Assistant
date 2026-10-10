@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Take Attendance | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(circle at 15% 20%,rgba(37,99,235,.12),transparent 30%),
+    radial-gradient(circle at 85% 80%,rgba(124,58,237,.12),transparent 30%),
+    #f5f7fb;
+
+}
+
+
+/* MAIN CARD */
+
+.container{
+
+    width:100%;
+
+    max-width:520px;
+
+    background:white;
+
+    padding:38px;
+
+    border-radius:24px;
+
+    border:1px solid #e5eaf2;
+
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.12);
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/* TOP ACCENT */
+
+.container::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #4f46e5,
+            #7c3aed
+        );
+
+}
+
+
+/* ICON */
+
+.icon{
+
+    width:78px;
+
+    height:78px;
+
+    margin:5px auto 20px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dbeafe,
+            #ede9fe
+        );
+
+    font-size:38px;
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,.12);
+
+}
+
+
+/* HEADING */
+
+.badge{
+
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:.7px;
+
+    margin-bottom:12px;
+
+}
+
+h1{
+
+    color:#172554;
+
+    font-size:25px;
+
+    margin-bottom:9px;
+
+}
+
+.description{
+
+    color:#64748b;
+
+    font-size:13px;
+
+    line-height:1.6;
+
+    margin-bottom:28px;
+
+}
+
+
+/* SECURITY INFO */
+
+.info{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:10px;
+
+    margin-bottom:25px;
+
+}
+
+.info-box{
+
+    padding:12px 7px;
+
+    background:#f8fafc;
+
+    border:1px solid #e8edf4;
+
+    border-radius:12px;
+
+}
+
+.info-icon{
+
+    font-size:19px;
+
+    margin-bottom:5px;
+
+}
+
+.info-box span{
+
+    display:block;
+
+    color:#64748b;
+
+    font-size:9px;
+
+    font-weight:600;
+
+}
+
+
+/* LABEL */
+
+label{
+
+    display:block;
+
+    text-align:left;
+
+    color:#334155;
+
+    font-size:11px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+
+/* SELECT */
+
+select{
+
+    width:100%;
+
+    padding:14px 15px;
+
+    border-radius:11px;
+
+    border:1px solid #dbe2ea;
+
+    background:#f8fafc;
+
+    color:#334155;
+
+    font-size:13px;
+
+    outline:none;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+select:focus{
+
+    background:white;
+
+    border-color:#3b82f6;
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,.10);
+
+}
+
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+        0 10px 20px rgba(37,99,235,.18);
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 14px 28px rgba(37,99,235,.25);
+
+}
+
+button:active{
+
+    transform:translateY(0);
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:22px;
+
+    color:#64748b;
+
+    text-decoration:none;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    transition:.2s;
+
+}
+
+.back:hover{
+
+    color:#2563eb;
+
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:25px;
+
+    padding-top:18px;
+
+    border-top:1px solid #eef2f7;
+
+    color:#94a3b8;
+
+    font-size:9px;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .container{
+
+        padding:28px 22px;
+
+        border-radius:20px;
+
+    }
+
+    h1{
+
+        font-size:22px;
+
+    }
+
+    .info{
+
+        gap:7px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ICON -->
+
+    <div class="icon">
+        📷
+    </div>
+
+
+    <div class="badge">
+        AI • FACE RECOGNITION • LIVENESS
+    </div>
+
+
+    <h1>
+        Start Attendance
+    </h1>
+
+
+    <p class="description">
+
+        Select the subject and start the secure
+        AI-powered attendance verification system.
+
+    </p>
+
+
+    <!-- SECURITY FEATURES -->
+
+    <div class="info">
+
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                👤
+            </div>
+
+            <span>
+                Face Recognition
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                🛡️
+            </div>
+
+            <span>
+                Liveness Detection
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                ⚡
+            </div>
+
+            <span>
+                Auto Attendance
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+        action="/start_attendance"
+        method="GET"
+    >
+
+        <label for="subject">
+            SELECT SUBJECT
+        </label>
+
+
+        <select
+            name="subject"
+            id="subject"
+        >
+
+            <option value="Computer Networks">
+                Computer Networks
+            </option>
+
+            <option value="Operating System">
+                Operating System
+            </option>
+
+            <option value="Database Management System">
+                Database Management System
+            </option>
+
+            <option value="Artificial Intelligence">
+                Artificial Intelligence
+            </option>
+
+            <option value="Software Engineering">
+                Software Engineering
+            </option>
+
+            <option value="DAA">
+                Data Structures & Algorithms
+            </option>
+
+        </select>
+
+
+        <button type="submit">
+
+            📷 Start Face Recognition
+
+        </button>
+
+    </form>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Secure AI Attendance System
+        • © 2026 Smart Classroom
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

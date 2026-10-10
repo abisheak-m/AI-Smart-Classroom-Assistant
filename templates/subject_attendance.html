@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Subject-wise Attendance | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+
+<style>
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:'Inter',sans-serif;
+
+}
+
+
+body{
+
+    min-height:100vh;
+
+    background:
+
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(37,99,235,.08),
+        transparent 25%
+    ),
+
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.08),
+        transparent 25%
+    ),
+
+    #f5f7fb;
+
+    color:#172033;
+
+}
+
+
+/* HEADER */
+
+.header{
+
+    min-height:75px;
+
+    padding:0 5%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+}
+
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+.brand-icon{
+
+    width:43px;
+
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #2563eb
+    );
+
+    font-size:21px;
+
+}
+
+
+.brand h2{
+
+    font-size:18px;
+
+}
+
+
+.brand small{
+
+    display:block;
+
+    color:#a5b4fc;
+
+    font-size:9px;
+
+    margin-top:2px;
+
+}
+
+
+.logout{
+
+    padding:10px 16px;
+
+    border-radius:9px;
+
+    background:rgba(239,68,68,.13);
+
+    border:1px solid rgba(248,113,113,.25);
+
+    color:#fecaca;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:30px auto 50px;
+
+}
+
+
+/* INTRO */
+
+.intro{
+
+    padding:28px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #4f46e5
+    );
+
+    color:white;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.18);
+
+}
+
+
+.intro h1{
+
+    font-size:25px;
+
+    margin-bottom:7px;
+
+}
+
+
+.intro p{
+
+    font-size:12px;
+
+    color:#dbeafe;
+
+}
+
+
+/* SUBJECT CARD */
+
+.subject-card{
+
+    margin-top:22px;
+
+    background:white;
+
+    border-radius:18px;
+
+    border:1px solid #e5eaf2;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+
+/* SUBJECT HEADER */
+
+.subject-header{
+
+    padding:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #172554,
+        #2563eb
+    );
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+
+.subject-header h2{
+
+    font-size:18px;
+
+    margin-bottom:5px;
+
+}
+
+
+.subject-header p{
+
+    font-size:10px;
+
+    color:#dbeafe;
+
+}
+
+
+/* STATS */
+
+.stats{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+
+}
+
+
+.stat{
+
+    padding:8px 12px;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:9px;
+
+    font-size:10px;
+
+}
+
+
+.stat strong{
+
+    margin-left:4px;
+
+    font-size:12px;
+
+}
+
+
+/* TABLE */
+
+.table-wrapper{
+
+    overflow-x:auto;
+
+}
+
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:650px;
+
+}
+
+
+thead{
+
+    background:#f8fafc;
+
+}
+
+
+th{
+
+    padding:14px;
+
+    color:#475569;
+
+    font-size:10px;
+
+    text-align:center;
+
+    border-bottom:1px solid #e5eaf2;
+
+}
+
+
+td{
+
+    padding:13px;
+
+    text-align:center;
+
+    color:#475569;
+
+    font-size:11px;
+
+    border-bottom:1px solid #eef2f7;
+
+}
+
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+
+/* STATUS */
+
+.present{
+
+    display:inline-block;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+.absent{
+
+    display:inline-block;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    font-size:10px;
+
+    font-weight:700;
+
+}
+
+
+/* EMPTY */
+
+.empty{
+
+    margin-top:20px;
+
+    padding:50px;
+
+    background:white;
+
+    border-radius:18px;
+
+    border:1px solid #e5eaf2;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+
+.back:hover{
+
+    background:#2563eb;
+
+}
+
+
+@media(max-width:700px){
+
+    .subject-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            📚
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <small>
+                SUBJECT ATTENDANCE PORTAL
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <a href="/logout" class="logout">
+        🚪 Logout
+    </a>
+
+</div>
+
+
+
+<div class="container">
+
+
+<!-- INTRO -->
+
+<div class="intro">
+
+    <h1>
+        📚 Subject-wise Attendance
+    </h1>
+
+    <p>
+        View attendance records separately for every subject.
+    </p>
+
+</div>
+
+
+
+<!-- SUBJECTS -->
+
+{% if subject_records %}
+
+
+    {% for subject, data in subject_records.items() %}
+
+
+    <div class="subject-card">
+
+
+        <div class="subject-header">
+
+
+            <div>
+
+                <h2>
+                    📖 {{ subject }}
+                </h2>
+
+                <p>
+                    Attendance date: {{ today }}
+                </p>
+
+            </div>
+
+
+            <div class="stats">
+
+
+                <div class="stat">
+
+                    Total
+
+                    <strong>
+                        {{ data.total }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    Present
+
+                    <strong>
+                        {{ data.present }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    Absent
+
+                    <strong>
+                        {{ data.absent }}
+                    </strong>
+
+                </div>
+
+
+                <div class="stat">
+
+                    Percentage
+
+                    <strong>
+                        {{ data.percentage }}%
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>USN</th>
+
+                        <th>Time</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% for row in data.records %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ row[0] }}
+                        </td>
+
+
+                        <td>
+                            {{ row[1] }}
+                        </td>
+
+
+                        <td>
+                            {{ row[2] }}
+                        </td>
+
+
+                        <td>
+
+
+                        {% if row[5] == "Present" %}
+
+                            <span class="present">
+                                ✅ Present
+                            </span>
+
+                        {% else %}
+
+                            <span class="absent">
+                                ❌ Absent
+                            </span>
+
+                        {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+    {% endfor %}
+
+
+{% else %}
+
+
+    <div class="empty">
+
+        📭 No attendance records found for today.
+
+        <br><br>
+
+        Attendance will appear here after students are marked.
+
+    </div>
+
+
+{% endif %}
+
+
+
+<a href="/teacher_dashboard" class="back">
+
+    ← Back to Teacher Dashboard
+
+</a>
+
+
+</div>
+
+
+</body>
+
+</html>

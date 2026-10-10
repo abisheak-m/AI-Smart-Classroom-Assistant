@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    radial-gradient(circle at 15% 20%, rgba(59,130,246,.25), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(139,92,246,.22), transparent 30%),
+    linear-gradient(135deg,#07111f,#0f1f35,#111827);
+
+    color:white;
+
+    overflow:hidden;
+}
+
+
+/* Background decoration */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:350px;
+
+    height:350px;
+
+    border-radius:50%;
+
+    background:rgba(59,130,246,.08);
+
+    top:-120px;
+
+    right:-100px;
+
+    filter:blur(10px);
+
+}
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    background:rgba(139,92,246,.08);
+
+    bottom:-120px;
+
+    left:-100px;
+
+    filter:blur(10px);
+
+}
+
+
+/* Main container */
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:92%;
+
+    max-width:850px;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.35);
+
+    text-align:center;
+
+}
+
+
+/* Logo */
+
+.logo{
+
+    width:85px;
+
+    height:85px;
+
+    margin:0 auto 20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:24px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.35);
+
+    font-size:43px;
+
+}
+
+
+/* Heading */
+
+.badge{
+
+    display:inline-block;
+
+    padding:7px 14px;
+
+    margin-bottom:15px;
+
+    border-radius:30px;
+
+    background:rgba(59,130,246,.15);
+
+    border:1px solid rgba(96,165,250,.25);
+
+    color:#93c5fd;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+}
+
+h1{
+
+    font-size:36px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+
+    margin-bottom:12px;
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #93c5fd,
+        #c4b5fd
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+.description{
+
+    max-width:600px;
+
+    margin:0 auto 30px;
+
+    color:#b8c4d6;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+
+/* Feature row */
+
+.features{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:32px;
+
+}
+
+.feature{
+
+    padding:8px 13px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    color:#dbeafe;
+
+    font-size:12px;
+
+}
+
+
+/* Login section */
+
+.login-title{
+
+    font-size:14px;
+
+    color:#9caabd;
+
+    margin-bottom:15px;
+
+    font-weight:500;
+
+}
+
+
+/* Buttons */
+
+.login-buttons{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:18px;
+
+}
+
+.login-btn{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    padding:17px 20px;
+
+    border-radius:14px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+    overflow:hidden;
+
+}
+
+.login-btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.student{
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+
+    box-shadow:
+    0 10px 25px rgba(37,99,235,.25);
+
+}
+
+.student:hover{
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.4);
+
+}
+
+.teacher{
+
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,.25);
+
+}
+
+.teacher:hover{
+
+    box-shadow:
+    0 15px 35px rgba(124,58,237,.4);
+
+}
+
+.icon{
+
+    font-size:23px;
+
+}
+
+
+/* Security text */
+
+.security{
+
+    margin-top:28px;
+
+    color:#94a3b8;
+
+    font-size:12px;
+
+}
+
+.security span{
+
+    color:#86efac;
+
+    font-weight:600;
+
+}
+
+
+/* Footer */
+
+.footer{
+
+    margin-top:25px;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    color:#64748b;
+
+    font-size:11px;
+
+}
+
+
+/* Mobile */
+
+@media(max-width:650px){
+
+    body{
+
+        overflow:auto;
+
+        padding:20px 0;
+
+    }
+
+    .container{
+
+        padding:30px 20px;
+
+    }
+
+    h1{
+
+        font-size:28px;
+
+    }
+
+    .description{
+
+        font-size:14px;
+
+    }
+
+    .login-buttons{
+
+        grid-template-columns:1fr;
+
+        gap:12px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="logo">
+        🤖
+    </div>
+
+
+    <div class="badge">
+        ✦ AI POWERED CLASSROOM PLATFORM
+    </div>
+
+
+    <h1>
+        AI Smart Classroom
+    </h1>
+
+
+    <p class="description">
+        Intelligent attendance management with
+        face recognition, liveness detection,
+        analytics and an AI learning assistant.
+    </p>
+
+
+    <div class="features">
+
+        <div class="feature">
+            🛡️ Secure Authentication
+        </div>
+
+        <div class="feature">
+            👤 Face Recognition
+        </div>
+
+        <div class="feature">
+            📊 Smart Analytics
+        </div>
+
+        <div class="feature">
+            🤖 AI Assistant
+        </div>
+
+    </div>
+
+
+    <div class="login-title">
+        Select your portal to continue
+    </div>
+
+
+    <div class="login-buttons">
+
+
+        <a href="/student_login"
+           class="login-btn student">
+
+            <span class="icon">
+                👨‍🎓
+            </span>
+
+            Student Portal
+
+        </a>
+
+
+        <a href="/teacher_login"
+           class="login-btn teacher">
+
+            <span class="icon">
+                👨‍🏫
+            </span>
+
+            Teacher Portal
+
+        </a>
+
+
+    </div>
+
+
+    <div class="security">
+
+        🔒 Protected Smart Classroom System
+        <span>● Secure</span>
+
+    </div>
+
+
+    <div class="footer">
+
+        © 2026 AI Smart Classroom
+        • Intelligent • Secure • Connected
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>AI Academic Summary | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(59,130,246,.10),
+        transparent 25%
+    ),
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.10),
+        transparent 25%
+    ),
+    #f5f7fb;
+
+    color:#172033;
+
+}
+
+
+/* ================= HEADER ================= */
+
+.header{
+
+    min-height:75px;
+
+    padding:0 5%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.brand-icon{
+
+    width:43px;
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    font-size:21px;
+
+}
+
+.brand h2{
+
+    font-size:18px;
+
+}
+
+.brand small{
+
+    display:block;
+
+    color:#9fb0c7;
+
+    font-size:10px;
+
+    margin-top:3px;
+
+}
+
+
+/* ================= MAIN ================= */
+
+.container{
+
+    width:90%;
+
+    max-width:1100px;
+
+    margin:30px auto 50px;
+
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+
+    padding:30px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #1e3a8a,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    box-shadow:
+    0 15px 35px rgba(37,99,235,.18);
+
+    margin-bottom:22px;
+
+}
+
+.hero h1{
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+}
+
+.hero p{
+
+    color:#dbeafe;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+
+/* ================= STUDENT ================= */
+
+.student-card{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:22px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.student-card h3{
+
+    color:#172554;
+
+    margin-bottom:8px;
+
+}
+
+.student-info{
+
+    display:flex;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+.student-info strong{
+
+    color:#334155;
+
+}
+
+
+/* ================= STAT CARDS ================= */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:18px;
+
+    margin-bottom:22px;
+
+}
+
+.stat{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:22px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.stat-icon{
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:11px;
+
+    background:#eef4ff;
+
+    font-size:20px;
+
+    margin-bottom:13px;
+
+}
+
+.stat h4{
+
+    color:#64748b;
+
+    font-size:11px;
+
+    margin-bottom:7px;
+
+}
+
+.stat h2{
+
+    color:#172554;
+
+    font-size:27px;
+
+}
+
+
+/* ================= SECTION ================= */
+
+.section-title{
+
+    color:#172554;
+
+    font-size:19px;
+
+    margin:28px 0 14px;
+
+}
+
+
+/* ================= TABLE CARD ================= */
+
+.table-card{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#f8fafc;
+
+    color:#64748b;
+
+    font-size:11px;
+
+    text-align:left;
+
+    padding:14px 16px;
+
+    border-bottom:1px solid #e5eaf2;
+
+}
+
+td{
+
+    padding:14px 16px;
+
+    font-size:13px;
+
+    color:#334155;
+
+    border-bottom:1px solid #f1f5f9;
+
+}
+
+tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* ================= BADGE ================= */
+
+.badge{
+
+    display:inline-block;
+
+    padding:5px 10px;
+
+    border-radius:20px;
+
+    background:#eff6ff;
+
+    color:#2563eb;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+
+/* ================= AI REPORT ================= */
+
+.ai-card{
+
+    margin-top:22px;
+
+    background:white;
+
+    border:1px solid #ddd6fe;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:
+    0 10px 30px rgba(124,58,237,.08);
+
+}
+
+.ai-heading{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+}
+
+.ai-icon{
+
+    width:43px;
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    color:white;
+
+    font-size:20px;
+
+}
+
+.ai-heading h3{
+
+    color:#4c1d95;
+
+    font-size:18px;
+
+}
+
+.ai-report{
+
+    padding:20px;
+
+    background:#faf5ff;
+
+    border-left:5px solid #7c3aed;
+
+    border-radius:10px;
+
+    color:#334155;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    white-space:pre-wrap;
+
+}
+
+
+/* ================= BUTTON ================= */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:25px;
+
+    padding:12px 20px;
+
+    border-radius:10px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#0f172a;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .header{
+
+        padding:15px 20px;
+
+    }
+
+    .brand h2{
+
+        font-size:15px;
+
+    }
+
+    .brand small{
+
+        display:none;
+
+    }
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .hero{
+
+        padding:23px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .student-info{
+
+        flex-direction:column;
+
+        gap:8px;
+
+    }
+
+    .table-card{
+
+        overflow-x:auto;
+
+    }
+
+    table{
+
+        min-width:500px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <small>
+                AI ACADEMIC ANALYTICS
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            📊 AI Academic Performance Summary
+        </h1>
+
+        <p>
+            Your attendance and academic records have
+            been analyzed by the AI assistant to provide
+            personalized insights and study recommendations.
+        </p>
+
+    </div>
+
+
+    <!-- STUDENT INFO -->
+
+    <div class="student-card">
+
+        <h3>
+            🎓 Student Information
+        </h3>
+
+        <div class="student-info">
+
+            <span>
+                <strong>Name:</strong>
+                {{ name }}
+            </span>
+
+            <span>
+                <strong>Department:</strong>
+                {{ department }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📊
+            </div>
+
+            <h4>
+                OVERALL ATTENDANCE
+            </h4>
+
+            <h2>
+                {{ overall_attendance }}%
+            </h2>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📚
+            </div>
+
+            <h4>
+                SUBJECTS WITH ATTENDANCE
+            </h4>
+
+            <h2>
+                {{ attendance_summary|length }}
+            </h2>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-icon">
+                📝
+            </div>
+
+            <h4>
+                MARK RECORDS
+            </h4>
+
+            <h2>
+                {{ marks_summary|length }}
+            </h2>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ATTENDANCE -->
+
+    <h2 class="section-title">
+        📚 Subject-wise Attendance
+    </h2>
+
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Present
+                    </th>
+
+                    <th>
+                        Total Classes
+                    </th>
+
+                    <th>
+                        Attendance
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% if attendance_summary %}
+
+                {% for item in attendance_summary %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ item.subject }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ item.present }}
+                    </td>
+
+                    <td>
+                        {{ item.total }}
+                    </td>
+
+                    <td>
+
+                        <span class="badge">
+                            {{ item.percentage }}%
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4"
+                        style="text-align:center;">
+
+                        No attendance records available.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- MARKS -->
+
+    <h2 class="section-title">
+        📝 Academic Marks
+    </h2>
+
+
+    <div class="table-card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Marks
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% if marks_summary %}
+
+                {% for item in marks_summary %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ item.subject }}
+                        </strong>
+                    </td>
+
+                    <td>
+
+                        <span class="badge">
+                            {{ item.marks }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="2"
+                        style="text-align:center;">
+
+                        No marks records available.
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- AI REPORT -->
+
+    <div class="ai-card">
+
+        <div class="ai-heading">
+
+            <div class="ai-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Generated Academic Analysis
+            </h3>
+
+        </div>
+
+
+        <div class="ai-report">
+
+            {{ ai_report }}
+
+        </div>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a href="/student_dashboard"
+       class="back">
+
+        ← Back to Student Dashboard
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

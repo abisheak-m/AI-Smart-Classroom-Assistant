@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Attendance | AI Smart Classroom</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+h1 {
+    color: #172554;
+}
+
+.subject-card {
+    background: white;
+    margin-top: 25px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.subject-header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+}
+
+.subject-header h2 {
+    margin: 0 0 12px;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    background: white;
+    color: #172554;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f1f5f9;
+    padding: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+}
+
+.present {
+    color: green;
+    font-weight: bold;
+}
+
+.absent {
+    color: red;
+    font-weight: bold;
+}
+
+.percentage {
+    color: #2563eb;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 18px;
+    background: #172554;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 My Attendance History</h1>
+
+<p>
+Your attendance is displayed separately for each subject.
+</p>
+
+
+{% if subject_records %}
+
+
+    {% for subject, data in subject_records.items() %}
+
+
+        <div class="subject-card">
+
+            <!-- SUBJECT -->
+
+            <div class="subject-header">
+
+                <h2>
+                    📚 {{ subject }}
+                </h2>
+
+
+                <div class="stats">
+
+                    <div class="stat">
+                        Total: {{ data.total }}
+                    </div>
+
+                    <div class="stat">
+                        Present: {{ data.present }}
+                    </div>
+
+                    <div class="stat">
+                        Absent: {{ data.absent }}
+                    </div>
+
+                    <div class="stat">
+                        Attendance: {{ data.percentage }}%
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECORDS -->
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Time</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                {% for row in data.records %}
+
+                    <tr>
+
+                        <td>
+                            {{ row[3] }}
+                        </td>
+
+                        <td>
+                            {{ row[4] }}
+                        </td>
+
+                        <td>
+
+                            {% if row[5] == "Present" %}
+
+                                <span class="present">
+                                    ✅ Present
+                                </span>
+
+                            {% elif row[5] == "Absent" %}
+
+                                <span class="absent">
+                                    ❌ Absent
+                                </span>
+
+                            {% else %}
+
+                                {{ row[5] }}
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+    {% endfor %}
+
+
+{% else %}
+
+    <div class="subject-card">
+
+        <div style="padding:40px;text-align:center;">
+
+            📭 No attendance records found.
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+
+<a href="/student_dashboard" class="back">
+    ← Back to Student Dashboard
+</a>
+
+
+</div>
+
+</body>
+
+</html>

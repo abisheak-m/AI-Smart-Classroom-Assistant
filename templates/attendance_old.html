@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Smart Classroom - Attendance History</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#141E30,#243B55);
+padding:30px;
+color:white;
+}
+
+.container{
+width:95%;
+margin:auto;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:34px;
+}
+
+.search-box{
+display:flex;
+justify-content:center;
+gap:12px;
+margin-bottom:25px;
+flex-wrap:wrap;
+}
+
+.search-box input{
+width:320px;
+padding:13px;
+border:none;
+border-radius:10px;
+font-size:16px;
+outline:none;
+}
+
+.btn{
+padding:13px 22px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:white;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+overflow:hidden;
+border-radius:15px;
+background:white;
+color:black;
+}
+
+th{
+background:#0072ff;
+color:white;
+padding:15px;
+}
+
+td{
+padding:14px;
+text-align:center;
+}
+
+tr:nth-child(even){
+background:#f3f7ff;
+}
+
+tr:hover{
+background:#dbeeff;
+transition:.3s;
+}
+
+.present{
+background:#28a745;
+color:white;
+padding:6px 15px;
+border-radius:20px;
+font-weight:bold;
+}
+
+.buttons{
+margin-top:30px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.footer{
+margin-top:25px;
+text-align:center;
+color:#ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📋 AI Smart Classroom Attendance History</h1>
+
+<form method="GET" action="/attendance_history" class="search-box">
+
+<input
+type="text"
+name="search"
+placeholder="🔍 Search by Name or USN"
+value="{{ search }}">
+
+<button class="btn" type="submit">
+Search
+</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>👤 Name</th>
+<th>🆔 USN</th>
+<th>📅 Date</th>
+<th>⏰ Time</th>
+<th>✅ Status</th>
+</tr>
+
+{% for row in attendance %}
+
+<tr>
+
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+
+<td>
+<span class="present">{{ row[4] }}</span>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="buttons">
+
+<a href="/download_attendance">
+<button class="btn">
+⬇ Download CSV
+</button>
+</a>
+
+<a href="/dashboard">
+<button class="btn">
+🏠 Dashboard
+</button>
+</a>
+
+</div>
+
+<div class="footer">
+
+<h3>🤖 AI Smart Classroom Assistant</h3>
+
+<p>Attendance Monitoring System</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

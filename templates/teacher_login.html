@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Teacher Login | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(circle at 15% 20%, rgba(124,58,237,.25), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(37,99,235,.20), transparent 30%),
+    linear-gradient(135deg,#07111f,#0f1f35,#111827);
+
+    color:white;
+
+}
+
+
+/* Main Card */
+
+.container{
+
+    width:100%;
+
+    max-width:450px;
+
+    padding:40px;
+
+    border-radius:24px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.35);
+
+}
+
+
+/* Logo */
+
+.logo{
+
+    width:75px;
+
+    height:75px;
+
+    margin:0 auto 20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-radius:22px;
+
+    background:linear-gradient(135deg,#7c3aed,#9333ea);
+
+    box-shadow:
+    0 12px 30px rgba(124,58,237,.35);
+
+    font-size:36px;
+
+}
+
+
+/* Heading */
+
+h1{
+
+    text-align:center;
+
+    font-size:29px;
+
+    font-weight:800;
+
+    margin-bottom:8px;
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #c4b5fd
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#aebed2;
+
+    font-size:13px;
+
+    margin-bottom:30px;
+
+    line-height:1.6;
+
+}
+
+
+/* Portal badge */
+
+.portal{
+
+    text-align:center;
+
+    margin-bottom:22px;
+
+}
+
+.portal span{
+
+    display:inline-block;
+
+    padding:7px 14px;
+
+    border-radius:20px;
+
+    background:rgba(139,92,246,.12);
+
+    border:1px solid rgba(167,139,250,.25);
+
+    color:#c4b5fd;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+}
+
+
+/* Flash message */
+
+.error{
+
+    background:rgba(239,68,68,.12);
+
+    border:1px solid rgba(248,113,113,.3);
+
+    color:#fca5a5;
+
+    padding:12px 14px;
+
+    border-radius:10px;
+
+    margin-bottom:18px;
+
+    font-size:13px;
+
+    text-align:center;
+
+}
+
+
+/* Labels */
+
+label{
+
+    display:block;
+
+    color:#cbd5e1;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    margin-bottom:7px;
+
+}
+
+
+/* Input group */
+
+.input-group{
+
+    margin-bottom:18px;
+
+}
+
+
+/* Inputs */
+
+input{
+
+    width:100%;
+
+    padding:14px 15px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:11px;
+
+    color:white;
+
+    font-size:14px;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+input::placeholder{
+
+    color:#8291a5;
+
+}
+
+input:focus{
+
+    border-color:#a78bfa;
+
+    background:rgba(255,255,255,.09);
+
+    box-shadow:
+    0 0 0 3px rgba(139,92,246,.12);
+
+}
+
+
+/* Login Button */
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:5px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:linear-gradient(
+        135deg,
+        #7c3aed,
+        #9333ea
+    );
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,.25);
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 15px 30px rgba(124,58,237,.4);
+
+}
+
+
+/* Security */
+
+.security{
+
+    text-align:center;
+
+    margin-top:24px;
+
+    color:#94a3b8;
+
+    font-size:11px;
+
+}
+
+.security span{
+
+    color:#86efac;
+
+    font-weight:600;
+
+}
+
+
+/* Back */
+
+.back{
+
+    display:block;
+
+    text-align:center;
+
+    margin-top:22px;
+
+    color:#94a3b8;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+.back:hover{
+
+    color:#ddd6fe;
+
+}
+
+
+/* Mobile */
+
+@media(max-width:500px){
+
+    .container{
+
+        padding:30px 22px;
+
+        border-radius:20px;
+
+    }
+
+    h1{
+
+        font-size:25px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="logo">
+        👨‍🏫
+    </div>
+
+
+    <h1>
+        Teacher Login
+    </h1>
+
+
+    <p class="subtitle">
+        Secure access to attendance management,
+        student records and classroom analytics.
+    </p>
+
+
+    <div class="portal">
+
+        <span>
+            🛡️ FACULTY / ADMIN PORTAL
+        </span>
+
+    </div>
+
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            <div class="error">
+                ⚠️ {{ messages[0] }}
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <form method="POST">
+
+
+        <div class="input-group">
+
+            <label>
+                Teacher Username
+            </label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter teacher username"
+                required>
+
+        </div>
+
+
+        <div class="input-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required>
+
+        </div>
+
+
+        <button type="submit">
+
+            🔐 Login to Faculty Portal
+
+        </button>
+
+
+    </form>
+
+
+    <div class="security">
+
+        🔒 Secure Faculty Authentication
+        <span>● Protected</span>
+
+    </div>
+
+
+    <a href="/" class="back">
+
+        ← Back to Home
+
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

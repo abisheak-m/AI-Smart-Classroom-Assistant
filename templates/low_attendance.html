@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Low Attendance Alerts</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at 10% 10%,
+        rgba(239,68,68,.08),
+        transparent 25%
+    ),
+
+    radial-gradient(
+        circle at 90% 90%,
+        rgba(124,58,237,.08),
+        transparent 25%
+    ),
+
+    #f5f7fb;
+
+    color:#172033;
+}
+
+
+/* HEADER */
+
+.header{
+
+    background:
+    linear-gradient(
+        135deg,
+        #07111f,
+        #172554
+    );
+
+    color:white;
+
+    padding:20px 6%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:
+    0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.header h2{
+
+    font-size:20px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    width:90%;
+
+    max-width:1100px;
+
+    margin:35px auto 50px;
+
+}
+
+
+/* HERO */
+
+.hero{
+
+    background:
+    linear-gradient(
+        135deg,
+        #991b1b,
+        #dc2626,
+        #ef4444
+    );
+
+    color:white;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    margin-bottom:22px;
+
+    box-shadow:
+    0 15px 35px rgba(220,38,38,.18);
+
+}
+
+.hero h1{
+
+    font-size:27px;
+
+    margin-bottom:8px;
+
+}
+
+.hero p{
+
+    color:#fee2e2;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+
+/* ALERT INFO */
+
+.info{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:22px;
+
+    margin-bottom:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+}
+
+.info h3{
+
+    color:#172554;
+
+    font-size:17px;
+
+    margin-bottom:7px;
+
+}
+
+.info p{
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+
+/* TABLE */
+
+.table-card{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:17px;
+
+    padding:20px;
+
+    box-shadow:
+    0 8px 25px rgba(15,23,42,.05);
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    background:#f8fafc;
+
+    color:#475569;
+
+    font-size:12px;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+td{
+
+    padding:15px 14px;
+
+    border-top:1px solid #edf1f6;
+
+    color:#334155;
+
+    font-size:13px;
+
+}
+
+.student-name{
+
+    font-weight:700;
+
+    color:#172554;
+
+}
+
+.percentage{
+
+    font-weight:800;
+
+    color:#dc2626;
+
+}
+
+.warning{
+
+    display:inline-block;
+
+    padding:6px 10px;
+
+    border-radius:20px;
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+
+/* EMPTY */
+
+.empty{
+
+    text-align:center;
+
+    padding:45px 20px;
+
+}
+
+.empty-icon{
+
+    font-size:45px;
+
+    margin-bottom:12px;
+
+}
+
+.empty h3{
+
+    color:#166534;
+
+    margin-bottom:7px;
+
+}
+
+.empty p{
+
+    color:#64748b;
+
+    font-size:13px;
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-block;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#0f172a;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .hero{
+
+        padding:23px;
+
+    }
+
+    .hero h1{
+
+        font-size:22px;
+
+    }
+
+    .table-card{
+
+        padding:10px;
+
+    }
+
+    th,
+    td{
+
+        padding:11px 8px;
+
+        font-size:11px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h2>
+        🤖 AI Smart Classroom
+    </h2>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <h1>
+            ⚠️ Low Attendance Alerts
+        </h1>
+
+        <p>
+            Students whose attendance is below
+            the required {{ limit }}% threshold.
+        </p>
+
+    </div>
+
+
+    <!-- INFORMATION -->
+
+    <div class="info">
+
+        <h3>
+            📊 Attendance Monitoring
+        </h3>
+
+        <p>
+            The system automatically calculates each
+            student's attendance percentage and displays
+            students who require attention.
+        </p>
+
+    </div>
+
+
+    <!-- STUDENTS -->
+
+    <div class="table-card">
+
+        {% if students %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Student
+                    </th>
+
+                    <th>
+                        Roll No
+                    </th>
+
+                    <th>
+                        Department
+                    </th>
+
+                    <th>
+                        Classes
+                    </th>
+
+                    <th>
+                        Present
+                    </th>
+
+                    <th>
+                        Attendance
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for student in students %}
+
+                <tr>
+
+                    <td class="student-name">
+                        {{ student.name }}
+                    </td>
+
+                    <td>
+                        {{ student.roll }}
+                    </td>
+
+                    <td>
+                        {{ student.department }}
+                    </td>
+
+                    <td>
+                        {{ student.total }}
+                    </td>
+
+                    <td>
+                        {{ student.present }}
+                    </td>
+
+                    <td class="percentage">
+                        {{ student.percentage }}%
+                    </td>
+
+                    <td>
+
+                        <span class="warning">
+                            ⚠️ Low Attendance
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🎉
+            </div>
+
+            <h3>
+                No Low Attendance Students
+            </h3>
+
+            <p>
+                Great! All students currently have
+                attendance at or above {{ limit }}%.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+</div>
+
+</body>
+
+</html>

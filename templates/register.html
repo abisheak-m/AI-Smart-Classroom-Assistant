@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Register Student | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at 10% 10%,rgba(37,99,235,.09),transparent 25%),
+    radial-gradient(circle at 90% 90%,rgba(124,58,237,.09),transparent 25%),
+    #f5f7fb;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:30px 15px;
+
+    color:#172033;
+
+}
+
+
+/* MAIN CARD */
+
+.container{
+
+    width:100%;
+
+    max-width:560px;
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:22px;
+
+    padding:32px;
+
+    box-shadow:
+        0 20px 50px rgba(15,23,42,.10);
+
+}
+
+
+/* TOP ICON */
+
+.icon{
+
+    width:65px;
+
+    height:65px;
+
+    margin:0 auto 15px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    font-size:29px;
+
+    box-shadow:
+        0 10px 25px rgba(37,99,235,.25);
+
+}
+
+
+/* HEADING */
+
+h1{
+
+    text-align:center;
+
+    color:#172554;
+
+    font-size:25px;
+
+    margin-bottom:7px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:12px;
+
+    margin-bottom:28px;
+
+}
+
+
+/* FORM */
+
+.form-group{
+
+    margin-bottom:17px;
+
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:7px;
+
+    color:#334155;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+.required{
+
+    color:#ef4444;
+
+}
+
+
+input{
+
+    width:100%;
+
+    padding:13px 14px;
+
+    border:1px solid #dbe2ea;
+
+    border-radius:10px;
+
+    background:#f8fafc;
+
+    color:#334155;
+
+    font-size:13px;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+input:focus{
+
+    background:white;
+
+    border-color:#3b82f6;
+
+    box-shadow:
+        0 0 0 3px rgba(59,130,246,.10);
+
+}
+
+
+/* FILE INPUT */
+
+input[type="file"]{
+
+    padding:10px;
+
+    cursor:pointer;
+
+}
+
+
+/* PASSWORD NOTE */
+
+.password-note{
+
+    margin-top:-9px;
+
+    margin-bottom:17px;
+
+    font-size:10px;
+
+    color:#64748b;
+
+}
+
+
+/* PHOTO BOX */
+
+.photo-box{
+
+    border:1px dashed #93c5fd;
+
+    background:#eff6ff;
+
+    padding:16px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+
+}
+
+.photo-box-title{
+
+    font-size:11px;
+
+    font-weight:700;
+
+    color:#1e40af;
+
+    margin-bottom:5px;
+
+}
+
+.photo-box-text{
+
+    font-size:10px;
+
+    color:#64748b;
+
+    margin-bottom:10px;
+
+}
+
+
+/* BUTTON */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    box-shadow:
+        0 8px 20px rgba(37,99,235,.20);
+
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(37,99,235,.28);
+
+}
+
+
+/* BACK BUTTON */
+
+.back{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-top:20px;
+
+    color:#2563eb;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+.back:hover{
+
+    text-decoration:underline;
+
+}
+
+
+/* SECURITY */
+
+.security{
+
+    margin-top:22px;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    background:#f8fafc;
+
+    border:1px solid #eef2f7;
+
+    text-align:center;
+
+    color:#64748b;
+
+    font-size:10px;
+
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:18px;
+
+    color:#94a3b8;
+
+    font-size:10px;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+
+        padding:15px;
+
+    }
+
+    .container{
+
+        padding:25px 20px;
+
+        border-radius:18px;
+
+    }
+
+    h1{
+
+        font-size:22px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- ICON -->
+
+    <div class="icon">
+        👨‍🎓
+    </div>
+
+
+    <!-- HEADING -->
+
+    <h1>
+        Register Student
+    </h1>
+
+    <p class="subtitle">
+        Create a secure student account for the AI Smart Classroom.
+    </p>
+
+
+    <!-- FORM -->
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+
+        <div class="form-group">
+
+            <label>
+                STUDENT NAME <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter full name"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                USN / ROLL NUMBER <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="usn"
+                placeholder="Enter USN or roll number"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                DEPARTMENT <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                name="department"
+                placeholder="Example: MCA"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                EMAIL ADDRESS <span class="required">*</span>
+            </label>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="student@example.com"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                STUDENT PASSWORD <span class="required">*</span>
+            </label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter 6-digit password"
+                maxlength="6"
+                inputmode="numeric"
+                required
+            >
+
+        </div>
+
+
+        <div class="password-note">
+
+            🔐 Password must contain exactly 6 digits.
+
+        </div>
+
+
+        <!-- PHOTO -->
+
+        <div class="photo-box">
+
+            <div class="photo-box-title">
+
+                📷 Face Recognition Photo
+
+            </div>
+
+            <div class="photo-box-text">
+
+                Upload a clear student photo. This photo is used
+                for face recognition based attendance.
+
+            </div>
+
+            <input
+                type="file"
+                name="photo"
+                accept="image/*"
+                required
+            >
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button type="submit">
+
+            ✓ Register Student
+
+        </button>
+
+
+    </form>
+
+
+    <!-- SECURITY -->
+
+    <div class="security">
+
+        🔒 Student credentials are securely stored in the system.
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 AI Smart Classroom • Secure Attendance System
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Attendance Risk Detection | Smart Classroom</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(124, 58, 237, 0.12),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(37, 99, 235, 0.12),
+                    transparent 28%
+                ),
+                #f5f7fb;
+
+            color: #172033;
+        }
+
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        .header {
+            background:
+                linear-gradient(
+                    135deg,
+                    #07111f,
+                    #172554,
+                    #312e81
+                );
+
+            color: white;
+
+            padding: 20px 6%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            box-shadow:
+                0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #2563eb
+                );
+
+            font-size: 21px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            width: 92%;
+            max-width: 1150px;
+
+            margin: 35px auto;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background:
+                linear-gradient(
+                    135deg,
+                    #1e3a8a,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+
+            padding: 32px;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 18px 40px rgba(37, 99, 235, 0.20);
+
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 750px;
+        }
+
+
+        /* =========================
+           INFO CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+
+            gap: 16px;
+
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e5eaf2;
+
+            border-radius: 17px;
+
+            padding: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, 0.05);
+        }
+
+        .stat-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            color: #172554;
+            font-size: 26px;
+            font-weight: 800;
+            margin-top: 5px;
+        }
+
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+            background: white;
+
+            border: 1px solid #e5eaf2;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(15, 23, 42, 0.05);
+        }
+
+        .card h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .card-description {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 22px;
+        }
+
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            text-align: left;
+
+            padding: 14px;
+
+            background: #f8fafc;
+
+            color: #475569;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px 14px;
+
+            border-bottom: 1px solid #eef2f7;
+
+            color: #334155;
+
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #f8fbff;
+        }
+
+
+        /* =========================
+           STUDENT
+        ========================= */
+
+        .student-name {
+            font-weight: 700;
+            color: #172554;
+        }
+
+        .roll {
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+
+        /* =========================
+           ATTENDANCE BAR
+        ========================= */
+
+        .attendance-wrapper {
+            min-width: 170px;
+        }
+
+        .attendance-number {
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #1e3a8a;
+        }
+
+        .progress {
+            width: 100%;
+            height: 9px;
+
+            background: #e2e8f0;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+
+            width: 0%;
+
+            border-radius: 20px;
+
+            transition: width 0.6s ease;
+        }
+
+
+        /* =========================
+           RISK BADGES
+        ========================= */
+
+        .badge {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 7px 11px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+
+        /* =========================
+           AI INSIGHT
+        ========================= */
+
+        .ai-box {
+            margin-top: 24px;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f5f3ff,
+                    #eff6ff
+                );
+
+            border: 1px solid #ddd6fe;
+        }
+
+        .ai-box h3 {
+            color: #4c1d95;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .ai-box p {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty {
+            text-align: center;
+
+            padding: 45px 20px;
+
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .empty h3 {
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .empty p {
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back {
+            display: inline-block;
+
+            margin-top: 4px;
+
+            padding: 12px 18px;
+
+            background: #172554;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .back:hover {
+            background: #0f172a;
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 94%;
+                margin-top: 22px;
+            }
+
+            .hero {
+                padding: 24px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .header {
+                padding: 16px 5%;
+            }
+
+            .brand h2 {
+                font-size: 16px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <p>
+                Intelligent Attendance Monitoring
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<div class="container">
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <h1>
+            🧠 AI Attendance Risk Detection
+        </h1>
+
+        <p>
+            Analyze student attendance patterns and identify
+            students who may be at risk because of low attendance.
+            This helps teachers take early action and provide
+            academic support.
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         STATISTICS
+    ========================= -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                👨‍🎓
+            </div>
+
+            <div class="stat-title">
+                Total Students
+            </div>
+
+            <div class="stat-value">
+                {{ students|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                ⚠️
+            </div>
+
+            <div class="stat-title">
+                Students Requiring Attention
+            </div>
+
+            <div class="stat-value">
+
+                {% set risk_count = namespace(value=0) %}
+
+                {% for student in students %}
+
+                    {% if student.attendance is defined
+                          and student.attendance < 75 %}
+
+                        {% set risk_count.value =
+                              risk_count.value + 1 %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {{ risk_count.value }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📊
+            </div>
+
+            <div class="stat-title">
+                Monitoring Threshold
+            </div>
+
+            <div class="stat-value">
+                75%
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         STUDENT RISK TABLE
+    ========================= -->
+
+    <div class="card">
+
+        <h2>
+            📋 Student Attendance Analysis
+        </h2>
+
+        <p class="card-description">
+            AI-based risk classification using attendance percentage.
+        </p>
+
+
+        {% if students %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Student
+                        </th>
+
+                        <th>
+                            Department
+                        </th>
+
+                        <th>
+                            Attendance
+                        </th>
+
+                        <th>
+                            Risk Level
+                        </th>
+
+                        <th>
+                            Recommendation
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for student in students %}
+
+                    {% set attendance =
+                        student.attendance|default(0)|float %}
+
+
+                    <tr>
+
+                        <!-- STUDENT -->
+
+                        <td>
+
+                            <div class="student-name">
+
+                                {{ student.name|default("Unknown Student") }}
+
+                            </div>
+
+                            <div class="roll">
+
+                                {{ student.roll|default("N/A") }}
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <td>
+
+                            {{ student.department|default("N/A") }}
+
+                        </td>
+
+
+                        <!-- ATTENDANCE -->
+
+                        <td>
+
+                            <div class="attendance-wrapper">
+
+                                <div class="attendance-number">
+
+                                    {{ attendance }}%
+
+                                </div>
+
+                                <!--
+                                    IMPORTANT:
+                                    We use data-attendance instead of
+                                    putting Jinja inside CSS.
+                                -->
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        data-attendance="{{ attendance }}">
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- RISK -->
+
+                        <td>
+
+                            {% if attendance < 60 %}
+
+                                <span class="badge high">
+                                    🔴 High Risk
+                                </span>
+
+                            {% elif attendance < 75 %}
+
+                                <span class="badge medium">
+                                    🟠 Medium Risk
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge low">
+                                    🟢 Low Risk
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- RECOMMENDATION -->
+
+                        <td>
+
+                            {% if attendance < 60 %}
+
+                                <span>
+                                    Immediate attention required.
+                                </span>
+
+                            {% elif attendance < 75 %}
+
+                                <span>
+                                    Monitor attendance closely.
+                                </span>
+
+                            {% else %}
+
+                                <span>
+                                    Attendance is satisfactory.
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =========================
+             AI INSIGHT
+        ========================= -->
+
+        <div class="ai-box">
+
+            <h3>
+                ✨ AI Attendance Insight
+            </h3>
+
+            <p>
+
+                Students with attendance below
+                <strong>75%</strong> are identified for
+                additional monitoring.
+
+                Students below <strong>60%</strong> are
+                classified as high-risk and may require
+                immediate academic attention.
+
+                Regular attendance monitoring can help
+                teachers identify problems early and
+                support students before their academic
+                performance is affected.
+
+            </p>
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                📊
+            </div>
+
+            <h3>
+                No Student Data Available
+            </h3>
+
+            <p>
+                Register students and record attendance
+                to generate AI attendance risk analysis.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- =========================
+         BACK
+    ========================= -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    /*
+     * Set progress bar widths using JavaScript.
+     *
+     * This avoids putting Jinja expressions directly
+     * inside CSS, which was causing the 5 VS Code errors.
+     */
+
+    document
+        .querySelectorAll(".progress-bar")
+        .forEach(function(bar) {
+
+            let attendance =
+                parseFloat(
+                    bar.dataset.attendance
+                ) || 0;
+
+
+            /* Keep value between 0 and 100 */
+
+            attendance =
+                Math.max(
+                    0,
+                    Math.min(
+                        attendance,
+                        100
+                    )
+                );
+
+
+            bar.style.width =
+                attendance + "%";
+
+
+            /* Progress colour based on risk */
+
+            if (attendance < 60) {
+
+                bar.style.background =
+                    "linear-gradient(90deg, #ef4444, #dc2626)";
+
+            }
+
+            else if (attendance < 75) {
+
+                bar.style.background =
+                    "linear-gradient(90deg, #f59e0b, #d97706)";
+
+            }
+
+            else {
+
+                bar.style.background =
+                    "linear-gradient(90deg, #22c55e, #16a34a)";
+
+            }
+
+        });
+
+</script>
+
+
+</body>
+
+</html>

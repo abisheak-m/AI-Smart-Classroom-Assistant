@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Security Audit Logs</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(37,99,235,.10), transparent 25%),
+                radial-gradient(circle at 90% 90%, rgba(124,58,237,.10), transparent 25%),
+                #f5f7fb;
+            color: #172033;
+        }
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #07111f,
+                #172554
+            );
+
+            color: white;
+            padding: 20px 6%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            box-shadow: 0 5px 25px rgba(0,0,0,.15);
+        }
+
+        .header h2 {
+            font-size: 20px;
+        }
+
+        .security-badge {
+            background: rgba(255,255,255,.12);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 35px auto;
+        }
+
+        .hero {
+            background:
+                linear-gradient(
+                    135deg,
+                    #1e3a8a,
+                    #2563eb,
+                    #7c3aed
+                );
+
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+
+            box-shadow:
+                0 15px 35px rgba(37,99,235,.20);
+
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5eaf2;
+            border-radius: 17px;
+            padding: 25px;
+
+            box-shadow:
+                0 8px 25px rgba(15,23,42,.05);
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title h3 {
+            color: #172554;
+            font-size: 18px;
+        }
+
+        .log-count {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 15px;
+
+            border: 1px solid #dbe2ea;
+            border-radius: 10px;
+
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+
+            box-shadow:
+                0 0 0 3px rgba(59,130,246,.10);
+        }
+
+        .search-box button {
+            border: none;
+            padding: 12px 20px;
+
+            border-radius: 10px;
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #4f46e5
+            );
+
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+
+            padding: 14px;
+            text-align: left;
+
+            font-size: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 14px;
+
+            font-size: 12px;
+            color: #334155;
+
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .role {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .teacher {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .student {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .action {
+            color: #1d4ed8;
+            font-weight: 500;
+        }
+
+        .timestamp {
+            color: #64748b;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px 20px;
+            color: #64748b;
+        }
+
+        .empty-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .back {
+            display: inline-block;
+
+            margin-top: 20px;
+
+            padding: 12px 18px;
+
+            background: #172554;
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            background: #0f172a;
+        }
+
+        @media(max-width: 600px) {
+
+            .container {
+                width: 94%;
+                margin-top: 20px;
+            }
+
+            .hero {
+                padding: 23px;
+            }
+
+            .hero h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h2>
+        🛡️ AI Smart Classroom
+    </h2>
+
+    <div class="security-badge">
+        🔐 Security Center
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <div class="hero">
+
+        <h1>
+            🔐 Security Audit Logs
+        </h1>
+
+        <p>
+            Monitor important user activities and security events
+            inside the AI Smart Classroom system.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-title">
+
+            <h3>
+                📋 Activity History
+            </h3>
+
+            <div class="log-count">
+                {{ logs|length }} Logs
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <form method="GET"
+              action="/audit_logs"
+              class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search username, role or action..."
+                value="{{ search|default('') }}"
+            >
+
+            <button type="submit">
+                🔎 Search
+            </button>
+
+        </form>
+
+
+        <!-- LOG TABLE -->
+
+        {% if logs %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            👤 Username
+                        </th>
+
+                        <th>
+                            🎓 Role
+                        </th>
+
+                        <th>
+                            📝 Action
+                        </th>
+
+                        <th>
+                            🕐 Timestamp
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for log in logs %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ log[0] }}
+                            </strong>
+                        </td>
+
+                        <td>
+
+                            {% if log[1] == "teacher" %}
+
+                                <span class="role teacher">
+                                    👨‍🏫 Teacher
+                                </span>
+
+                            {% else %}
+
+                                <span class="role student">
+                                    👨‍🎓 Student
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td class="action">
+                            {{ log[2] }}
+                        </td>
+
+                        <td class="timestamp">
+                            {{ log[3] }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🔐
+            </div>
+
+            <h3>
+                No Audit Logs Yet
+            </h3>
+
+            <p>
+                User activity will appear here when
+                security events are recorded.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <a href="/teacher_dashboard"
+       class="back">
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

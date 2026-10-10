@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>AI Smart Classroom | Attendance History</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#07121f,#10233d,#07121f);
+
+min-height:100vh;
+
+color:white;
+
+padding:35px;
+
+}
+.navbar{
+
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:25px;
+
+}
+
+.navbar a{
+
+text-decoration:none;
+color:white;
+padding:12px 22px;
+border-radius:15px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+transition:.3s;
+
+}
+
+.navbar a:hover{
+
+background:#00c6ff;
+transform:translateY(-5px);
+box-shadow:0 0 20px cyan;
+
+}
+
+.container{
+
+width:95%;
+margin:auto;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:30px;
+
+border:1px solid rgba(255,255,255,.15);
+
+box-shadow:
+
+0 15px 40px rgba(0,0,0,.45),
+
+0 0 20px rgba(0,255,255,.15);
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+flex-wrap:wrap;
+
+margin-bottom:30px;
+
+}
+
+.title{
+
+font-size:38px;
+
+font-weight:bold;
+
+color:#00e5ff;
+
+text-shadow:0 0 20px cyan;
+
+}
+
+.subtitle{
+
+color:#ddd;
+
+margin-top:8px;
+
+}
+
+.clock{
+
+font-size:20px;
+
+font-weight:bold;
+
+background:rgba(255,255,255,.12);
+
+padding:12px 20px;
+
+border-radius:15px;
+
+}
+
+.search-box{
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+margin:25px 0;
+
+}
+
+.search-box input{
+
+flex:1;
+
+min-width:260px;
+
+padding:15px;
+
+border:none;
+
+outline:none;
+
+border-radius:15px;
+
+font-size:16px;
+
+}
+
+.btn{
+
+padding:15px 28px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+color:white;
+
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+
+transition:.35s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 0 20px cyan;
+
+}
+
+.table-box{
+
+overflow:auto;
+
+margin-top:25px;
+
+border-radius:20px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+background:rgba(255,255,255,.08);
+
+}
+
+th{
+
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+
+padding:18px;
+
+font-size:18px;
+
+letter-spacing:1px;
+
+}
+
+td{
+
+padding:14px;
+
+text-align:center;
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+tr{
+
+transition:.3s;
+
+}
+
+tr:hover{
+
+background:rgba(0,255,255,.10);
+
+transform:scale(1.01);
+
+}
+
+.present{
+
+background:#00c853;
+
+padding:7px 18px;
+
+border-radius:25px;
+
+font-weight:bold;
+
+}
+
+.footer{
+
+margin-top:35px;
+
+text-align:center;
+
+color:#ddd;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🤖 AI Attendance Center</h1>
+
+<p>Face Recognition • Liveness Detection • Anti-Proxy System</p>
+
+</div>
+
+<div class="status-grid">
+
+<div class="status-card">
+<h2>📷 Camera</h2>
+<p>READY</p>
+</div>
+
+<div class="status-card">
+<h2>🤖 AI Engine</h2>
+<p>ONLINE</p>
+</div>
+
+<div class="status-card">
+<h2>🛡 Security</h2>
+<p>ACTIVE</p>
+</div>
+
+<div class="status-card">
+<h2>💾 Database</h2>
+<p>CONNECTED</p>
+</div>
+
+</div>
+
+<div class="camera-box">
+
+<h2>🎥 AI Camera Preview</h2>
+
+<p>Camera will start after clicking the button below.</p>
+
+</div>
+
+<div class="buttons">
+
+<form action="/start_attendance" method="GET">
+
+    <select name="subject" required
+        style="
+        padding:15px;
+        border-radius:12px;
+        border:none;
+        font-size:16px;
+        margin-right:10px;
+        ">
+
+        <option value="">Select Subject</option>
+
+        <option value="Computer Networks">
+            Computer Networks
+        </option>
+
+        <option value="Operating System">
+            Operating System
+        </option>
+
+        <option value="Database Management System">
+            Database Management System
+        </option>
+
+        <option value="Artificial Intelligence">
+            Artificial Intelligence
+        </option>
+
+        <option value="Software Engineering">
+            Software Engineering
+        </option>
+
+        <option value="DAA">
+            Data Structures & Algorithms
+        </option>
+
+    </select>
+
+    <button type="submit">
+        🚀 Start AI Attendance
+    </button>
+
+</form>
+
+<a href="/teacher_dashboard">
+    <button type="button">
+        🏠 Back to Dashboard
+    </button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

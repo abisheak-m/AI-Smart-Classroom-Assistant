@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Student Management | AI Smart Classroom</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at 10% 10%,rgba(37,99,235,.08),transparent 25%),
+    radial-gradient(circle at 90% 90%,rgba(124,58,237,.08),transparent 25%),
+    #f5f7fb;
+
+    color:#172033;
+
+}
+
+
+/* HEADER */
+
+.header{
+
+    min-height:75px;
+
+    padding:0 5%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#07111f,#172554);
+
+    color:white;
+
+    box-shadow:0 5px 25px rgba(0,0,0,.15);
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.brand-icon{
+
+    width:43px;
+
+    height:43px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    font-size:21px;
+
+}
+
+.brand h2{
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+.brand small{
+
+    display:block;
+
+    color:#a5b4fc;
+
+    font-size:10px;
+
+    margin-top:2px;
+
+    letter-spacing:.5px;
+
+}
+
+
+/* CONTAINER */
+
+.container{
+
+    width:92%;
+
+    max-width:1250px;
+
+    margin:30px auto 45px;
+
+}
+
+
+/* INTRO */
+
+.intro{
+
+    padding:25px 28px;
+
+    border-radius:19px;
+
+    background:linear-gradient(135deg,#1e3a8a,#2563eb,#4f46e5);
+
+    color:white;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 35px rgba(37,99,235,.18);
+
+}
+
+.intro::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    right:-70px;
+
+    top:-90px;
+
+}
+
+.intro h1{
+
+    font-size:25px;
+
+    margin-bottom:7px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+.intro p{
+
+    color:#dbeafe;
+
+    font-size:12px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/* TOP BAR */
+
+.top-bar{
+
+    margin-top:20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.count{
+
+    background:white;
+
+    border:1px solid #e5eaf2;
+
+    border-radius:12px;
+
+    padding:12px 18px;
+
+    color:#475569;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    box-shadow:0 6px 20px rgba(15,23,42,.05);
+
+}
+
+
+/* SEARCH */
+
+.search-box{
+
+    flex:1;
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+.search-box input{
+
+    flex:1;
+
+    padding:13px 16px;
+
+    border:1px solid #dbe2ea;
+
+    border-radius:11px;
+
+    background:white;
+
+    color:#334155;
+
+    font-size:13px;
+
+    outline:none;
+
+    transition:.25s;
+
+    box-shadow:0 6px 20px rgba(15,23,42,.04);
+
+}
+
+.search-box input:focus{
+
+    border-color:#3b82f6;
+
+    box-shadow:0 0 0 3px rgba(59,130,246,.10);
+
+}
+
+.search-box button{
+
+    padding:13px 20px;
+
+    border:none;
+
+    border-radius:11px;
+
+    background:#172554;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.search-box button:hover{
+
+    background:#2563eb;
+
+    transform:translateY(-1px);
+
+}
+
+
+/* TABLE */
+
+.table-wrapper{
+
+    margin-top:22px;
+
+    overflow-x:auto;
+
+    background:white;
+
+    border-radius:17px;
+
+    border:1px solid #e5eaf2;
+
+    box-shadow:0 8px 25px rgba(15,23,42,.06);
+
+}
+
+table{
+
+    width:100%;
+
+    min-width:900px;
+
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#172554;
+
+}
+
+th{
+
+    padding:15px;
+
+    color:white;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    text-align:center;
+
+}
+
+td{
+
+    padding:13px;
+
+    text-align:center;
+
+    color:#475569;
+
+    font-size:11px;
+
+    border-bottom:1px solid #eef2f7;
+
+}
+
+tbody tr{
+
+    transition:.2s;
+
+}
+
+tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+
+/* PHOTO */
+
+.photo{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:14px;
+
+    object-fit:cover;
+
+    border:2px solid #dbeafe;
+
+    box-shadow:0 3px 10px rgba(15,23,42,.10);
+
+}
+
+
+/* NAME */
+
+.student-name{
+
+    font-weight:700;
+
+    color:#172554;
+
+}
+
+
+/* USN */
+
+.usn{
+
+    display:inline-block;
+
+    padding:5px 9px;
+
+    border-radius:7px;
+
+    background:#eff6ff;
+
+    color:#1d4ed8;
+
+    font-weight:600;
+
+    font-size:10px;
+
+}
+
+
+/* DEPARTMENT */
+
+.department{
+
+    color:#64748b;
+
+    font-weight:500;
+
+}
+
+
+/* EMAIL */
+
+.email{
+
+    color:#475569;
+
+}
+
+
+/* DELETE */
+
+.delete-btn{
+
+    display:inline-block;
+
+    padding:8px 12px;
+
+    border-radius:8px;
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+    text-decoration:none;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+.delete-btn:hover{
+
+    background:#dc2626;
+
+    color:white;
+
+    transform:translateY(-1px);
+
+}
+
+
+/* EMPTY */
+
+.empty{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+}
+
+
+/* BACK */
+
+.back{
+
+    display:inline-flex;
+
+    margin-top:22px;
+
+    padding:12px 18px;
+
+    background:#172554;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+.back:hover{
+
+    background:#2563eb;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* FOOTER */
+
+.footer{
+
+    margin-top:35px;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+    font-size:11px;
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .header{
+
+        padding:0 18px;
+
+    }
+
+    .brand h2{
+
+        font-size:15px;
+
+    }
+
+    .brand small{
+
+        display:none;
+
+    }
+
+    .container{
+
+        width:94%;
+
+        margin-top:20px;
+
+    }
+
+    .intro{
+
+        padding:22px;
+
+    }
+
+    .intro h1{
+
+        font-size:21px;
+
+    }
+
+    .top-bar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+    }
+
+    .count{
+
+        text-align:center;
+
+    }
+
+    .search-box{
+
+        width:100%;
+
+    }
+
+    .search-box button{
+
+        padding:12px 15px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            👨‍🎓
+        </div>
+
+        <div>
+
+            <h2>
+                AI Smart Classroom
+            </h2>
+
+            <small>
+                STUDENT MANAGEMENT
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- INTRO -->
+
+    <div class="intro">
+
+        <h1>
+            👥 Registered Students
+        </h1>
+
+        <p>
+            Manage student profiles, search records and maintain classroom accounts.
+        </p>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="top-bar">
+
+        <form
+            method="GET"
+            action="/students"
+            class="search-box"
+        >
+
+            <input
+                type="text"
+                name="search"
+                placeholder="🔍 Search by student name or USN..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+
+        <div class="count">
+
+            👤 {{ students|length }} Student(s)
+
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Photo</th>
+
+                    <th>Name</th>
+
+                    <th>USN</th>
+
+                    <th>Department</th>
+
+                    <th>Email</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            src="{{ url_for('static', filename='uploads/' + student[4]) }}"
+                            class="photo"
+                            alt="Student Photo"
+                        >
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="student-name">
+                            {{ student[0] }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="usn">
+                            {{ student[1] }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="department">
+                            {{ student[2] }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="email">
+                            {{ student[3] }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="/delete_student/{{ student[1] }}"
+                            class="delete-btn"
+                            onclick="return confirm('Are you sure you want to delete this student?')"
+                        >
+
+                            🗑️ Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+
+                {% if not students %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <div class="empty">
+
+                            📭 No students found.
+
+                            <br><br>
+
+                            Try another search.
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- BACK -->
+
+    <a
+        href="/teacher_dashboard"
+        class="back"
+    >
+
+        ← Back to Teacher Dashboard
+
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        © 2026 AI Smart Classroom
+        • Intelligent • Secure • Connected
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

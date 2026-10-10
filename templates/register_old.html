@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Smart Classroom - Register Student</title>
+
+    <style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial,sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#141E30,#243B55);
+    }
+
+    .container{
+        width:420px;
+        background:rgba(255,255,255,.12);
+        backdrop-filter:blur(15px);
+        padding:35px;
+        border-radius:20px;
+        box-shadow:0 15px 35px rgba(0,0,0,.45);
+        color:white;
+        text-align:center;
+    }
+
+    h1{
+        margin-bottom:8px;
+        font-size:30px;
+    }
+
+    p{
+        color:#ddd;
+        margin-bottom:25px;
+    }
+
+    input{
+        width:100%;
+        padding:14px;
+        margin:10px 0;
+        border:none;
+        border-radius:12px;
+        font-size:16px;
+        outline:none;
+    }
+
+    input[type=file]{
+        background:white;
+        cursor:pointer;
+    }
+
+    button{
+        width:100%;
+        padding:15px;
+        margin-top:15px;
+        border:none;
+        border-radius:12px;
+        background:linear-gradient(45deg,#00c6ff,#0072ff);
+        color:white;
+        font-size:18px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:.3s;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+    }
+
+    a{
+        color:#00e5ff;
+        text-decoration:none;
+        display:inline-block;
+        margin-top:20px;
+        font-weight:bold;
+    }
+
+    img{
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        object-fit:cover;
+        margin:15px auto;
+        display:none;
+        border:4px solid white;
+    }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🤖 AI Smart Classroom</h1>
+
+<p>Student Registration Portal</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="text" name="name" placeholder="👤 Student Name" required>
+
+<input type="text" name="usn" placeholder="🆔 USN" required>
+
+<input type="text" name="department" placeholder="🏫 Department" required>
+
+<input type="email" name="email" placeholder="📧 Email" required>
+
+<img id="preview">
+
+<input
+type="file"
+name="photo"
+accept="image/*"
+required
+onchange="previewImage(event)">
+
+<button type="submit">
+🚀 Register Student
+</button>
+
+</form>
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+
+function previewImage(event){
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+let img=document.getElementById("preview");
+
+img.src=reader.result;
+
+img.style.display="block";
+
+}
+
+reader.readAsDataURL(event.target.files[0]);
+
+}
+
+</script>
+
+</body>
+</html>
