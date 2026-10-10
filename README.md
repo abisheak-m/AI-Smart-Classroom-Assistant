@@ -71,4 +71,4 @@ Student records, uploaded images, database files, credentials, and other private
 
 ## Author
 
-Abhishek M
+Abisheak M
