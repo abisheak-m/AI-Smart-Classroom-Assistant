@@ -30,3 +30,6 @@ face_encodings.pkl
 *.log
 .DS_Store
 Thumbs.db
+# Uploaded files and personal documents
+static/uploads/
+static/notes/
